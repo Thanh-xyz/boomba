@@ -45,4 +45,4 @@ Thư mục máy này: `gaos_offline/.agent-state/pilot-689e9f539ea6/snapshot-135
 
 Lõi dùng một coordinator trong quy trình cục bộ; thử ngắt bằng ngoại lệ và mở lại SQLite, không giả lập sự cố mất điện hay sandbox trên máy thật. Planner và reviewer dùng quy tắc fixture riêng; kiểm QA chạy bằng process tách biệt. Chưa đo hiệu năng, quyền host, độ tin cậy provider hoặc chi phí model thực tế. Các trường hợp sai scope, model không có, lỗi 503 và quota đều là mô phỏng.
 
-**Dừng sau O10.** B tiếp theo cần phê duyệt riêng cho O11–O12 cùng hạn mức. [Kiểm tra Git chỉ đọc sau khi kết thúc pilot](implementation-roadmap.md) xác nhận repo đích chưa có base commit. O13 chờ quyết định Git; O14 chờ R. Không nối tự động sang nghiên cứu hoặc triển khai game.
+**Mốc kết thúc A: O10.** Sau đó, chủ dự án đã duyệt riêng B và Git Setup. Xem [kết quả O11–O13](live-validation.md). O14 chờ R.

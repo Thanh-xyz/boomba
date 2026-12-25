@@ -43,6 +43,11 @@ def safe_folder(base, name):
 
 
 class Store:
+    mode = 'offline-A'
+    routes = None
+    ack_seconds = 30
+    work_seconds = 120
+
     def __init__(self, folder, *, create=False, clock=time.time):
         self.folder = Path(folder)
         self.clock = clock
@@ -82,8 +87,8 @@ class Store:
                                (self.clock(), actor, task, kind, encode(data or {}), attempt)).lastrowid
 
     def start(self, request, decision, tasks):
-        check_decision(decision)
-        validate_plan(tasks, request)
+        check_decision(decision, mode=self.mode)
+        validate_plan(tasks, request, mode=self.mode, routes=self.routes)
         with self.transaction():
             self.db.execute('INSERT INTO project(run,request,decision,started) VALUES(?,?,?,?)',
                             (self.run, encode(request), encode(decision), self.clock()))
@@ -137,7 +142,7 @@ class Store:
             parent = self.message(reply)
             require(parent['to'] == actor and parent['from'] == to, 'wrong conversation')
             correlation = parent['correlation_id']
-        msg = {'schema_version': 1, 'message_id': mid, 'project_id': 'offline-A', 'run_id': self.run,
+        msg = {'schema_version': 1, 'message_id': mid, 'project_id': self.mode, 'run_id': self.run,
                'task_id': a['task'], 'revision': a['revision'], 'attempt_id': a['id'], 'lease_epoch': a['epoch'],
                'from': actor, 'to': to, 'type': kind, 'at_utc': utc(self.clock()), 'correlation_id': correlation,
                'in_reply_to': reply, 'payload': payload, 'artifact_refs': [payload['digest']] if 'digest' in payload else []}

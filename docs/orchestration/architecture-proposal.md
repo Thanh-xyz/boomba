@@ -1,6 +1,6 @@
 # Game Agent Operating System — kiến trúc đề xuất
 
-**Thiết kế v0.1 · Đã duyệt phần A · 25/12/2026.** Đây là kiến trúc đích. [Phạm vi đã thực hiện và kiểm offline](offline-validation.md) chưa bao gồm triển khai host. Căn cứ: [audit NLP](nlp-project-analysis.md), đặc biệt AP187, AP022, các ID trùng và 209 lần chặn do phạm vi.
+**Thiết kế v0.1 · Đã duyệt A, B và Git Setup · 25/12/2026.** Đây là kiến trúc đích. Xem [kiểm offline](offline-validation.md) và [adapter host cho fixture](../../gaos_live/README.md). Căn cứ: [audit NLP](nlp-project-analysis.md), đặc biệt AP187, AP022, các ID trùng và 209 lần chặn do phạm vi.
 
 ## 1. Ranh giới trách nhiệm
 
@@ -128,7 +128,7 @@ Khi chạy, các tham chiếu phải phân giải tới artifact thật và dige
 
 ## 5. Cô lập, tích hợp và phê duyệt
 
-**Hiện trạng Git:** `git rev-parse --show-toplevel` tại `boombaonline` trả `/home/thanh/Documents/1.Projects`; không có HEAD, worktree cha là `master` chưa có commit. Không dùng repo cha làm gốc phát hành. Pilot dùng thư mục mẫu tách biệt. Trước worktree thật, chủ dự án xác nhận repo riêng hoặc ranh giới khác và base commit. Không tự `init`, stage, commit, merge, dọn worktree hay tác động dự án bên cạnh.
+**Hiện trạng Git sau O13:** root riêng `boombaonline/`, `main` tại base `92be3e1`; hai worktree trong `.worktrees/` có nhánh riêng. Repo cha không phải gốc phát hành. Git Setup bao gồm commit nền cục bộ. Không tự merge, push, dọn worktree hay tác động dự án bên cạnh.
 
 | Xung đột | Phòng ngừa | Khi phát hiện |
 |---|---|---|

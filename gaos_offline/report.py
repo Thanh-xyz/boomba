@@ -29,7 +29,15 @@ def snapshot(board):
         sent = {e['data']['message_id'] for e in events if 'message_id' in e['data'] and e['kind'] != 'DELIVERED'}
         if sent != {m['id'] for m in outbox}:
             errors.append('outbox/event mismatch')
-        delivered = {e['data']['message_id'] for e in events if e['kind'] == 'DELIVERED'}
+        delivered = set()
+        for event in events:
+            if event['kind'] == 'DELIVERED':
+                delivered.add(event['data']['message_id'])
+            elif event['kind'] == 'DELIVERY_CORRECTION':
+                revoked = set(event['data']['unconfirmed_ids'])
+                if event['actor'] != 'coordinator' or not revoked <= delivered:
+                    errors.append('invalid delivery correction')
+                delivered.difference_update(revoked)
         if delivered != {m['id'] for m in outbox if m['acked']}:
             errors.append('delivery receipt mismatch')
         if {a['id'] for a in attempts if a['status'] == 'RETURNED'} != set(artifacts):
@@ -86,7 +94,7 @@ def snapshot(board):
                'context': {'tokens': None, 'cost': None, 'telemetry': rate(0, len(attempts)), 'brief_bytes': brief_bytes},
                'time_seconds': round(finish - project['started'], 6) if finish is not None else None,
                'task_seconds_by_state': durations}
-    project_view = {'run': board.run, 'snapshot_seq': seq, 'mode': 'offline-A', 'started': utc(project['started']),
+    project_view = {'run': board.run, 'snapshot_seq': seq, 'mode': board.mode, 'started': utc(project['started']),
                     'decision': json.loads(project['decision']), 'stopped': bool(project['stopped']),
                     'status': 'RECONCILE_REQUIRED' if errors else ('DONE' if done else 'INCOMPLETE'),
                     'errors': errors, 'counts': dict(counts), 'metrics': metrics,
@@ -98,7 +106,7 @@ def snapshot(board):
 
 def dashboard(view):
     p = view['project-state']
-    lines = [f"{p['run']} | {p['status']} | seq {p['snapshot_seq']} | offline-A", 'TASK       OWNER          REV  ATTEMPTS  STATUS / BLOCKER']
+    lines = [f"{p['run']} | {p['status']} | seq {p['snapshot_seq']} | {p['mode']}", 'TASK       OWNER          REV  ATTEMPTS  STATUS / BLOCKER']
     for t in view['task-board'].values():
         reason = t['reason'] if t['state'] != 'DONE' else ''
         lines.append(f"{t['id']:<11}{t['spec']['owner']:<15}{t['revision']:<5}{t['epoch']:<10}{t['state']} {reason or ''}".rstrip())
@@ -110,7 +118,8 @@ def export(board, view):
     """No worker-controlled output paths. Publish only after all files are written."""
     p = view['project-state']
     require(not p['errors'], 'reconciliation required')
-    validate_plan([Task.load(encode(t['spec'])) for t in view['task-board'].values()], view['request'])
+    validate_plan([Task.load(encode(t['spec'])) for t in view['task-board'].values()], view['request'],
+                  mode=board.mode, routes=board.routes)
     directory = safe_folder(board.folder, 'snapshot-' + str(p['snapshot_seq']) + '-' + uuid4().hex[:8])
     manifest = {}
     for name, data in view.items():

@@ -1,6 +1,6 @@
 # Kế hoạch triển khai để chủ dự án duyệt
 
-**25/12/2026 · Đã duyệt A, đã kiểm offline O03–O10.** [Báo cáo và bằng chứng](offline-validation.md) · [Hướng dẫn chạy](../../gaos_offline/README.md). Mã Oxx là các mục lộ trình; PILOT-xx là task thực trong fixture. Phase điều phối độc lập với phase nghiên cứu game.
+**25/12/2026 · Đã duyệt A, B và Git Setup.** [Báo cáo A](offline-validation.md) · [Hướng dẫn offline](../../gaos_offline/README.md) · [Hướng dẫn live](../../gaos_live/README.md). Mã Oxx là các mục lộ trình; PILOT-xx và LIVE-xx là task thực trong fixture. Phase điều phối độc lập với phase nghiên cứu game.
 
 ## 1. Quyết định cần đưa ra
 
@@ -76,10 +76,16 @@ Chốt cohort bằng `(run_id, tập task được nhận tại thời điểm b
 
 **Điều kiện đạt đề nghị:** cả 4 task của kịch bản có đủ bằng chứng và kết quả đúng sau sửa; reviewer bắt đúng lỗi cố ý; 100% ca bắt buộc ngăn sai quyền, duplicate, phụ thuộc lỗi, kết quả cũ và DONE thiếu kiểm; không mất hoặc nhân đôi hiệu ứng sau khôi phục; trace chỉ ra ai nhận gì, khi nào, vì sao đổi trạng thái. Nếu không đạt thì ghi ca lỗi, khóa việc mở rộng, sửa và chạy lại ca liên quan. Không đặt mục tiêu tỷ lệ lỗi bằng 0 cho thử nghiệm chủ động tạo lỗi. Đạt A không thay thế kiểm thực tế B.
 
-**Khi mở phiên tiếp theo:** đọc quyết định mới nhất của owner, [bàn giao O10](offline-validation.md) và phạm vi Git trước khi giao việc. Dừng tại O10; B, GIT và R chưa mở.
+**Quyết định tiếp sau O10:** chủ dự án xác nhận “phê duyệt B + git setup”. O11–O12 giới hạn trong hai thẻ tự tạo. O13 gồm root riêng, remote, một commit nền local và thử worktree. Chưa duyệt push hoặc R.
+
+**Bàn giao sau O13:** [Báo cáo B và Git Setup](live-validation.md). Run `live-d51e3638701a` đạt 4/4 với phục hồi thủ công, seq 179. Giữ nguyên 29 thư chưa có xác nhận. O14 chờ R.
 
 ### Kiểm tra Git chỉ đọc sau O10 — 25/12/2026
 
 Chủ dự án cung cấp `https://github.com/Thanh-xyz/boomba.git`. [GitHub API](https://api.github.com/repos/Thanh-xyz/boomba) trả về `Thanh-xyz/boomba`, public, `default_branch=main`, `size=0`. `git ls-remote --exit-code` trả 2, không có ref nào được công bố. `main` là tên mặc định dự kiến, **chưa có commit nền**. Tại máy này, Git root vẫn là `/home/thanh/Documents/1.Projects`, nhánh `master` chưa có commit và không có remote. Không gắn `origin` vào root cha.
 
-Để mở O13, cần duyệt riêng việc khởi tạo Git trong `boombaonline/`, gắn `origin` và tạo base commit local từ danh sách tệp được chọn. Kiểm lại ref trước khi làm để tránh lệch lịch sử nếu GitHub đã thay đổi. Đề xuất chỉ đưa `gaos_offline/` (ngoại trừ `.agent-state/` và cache) cùng `docs/orchestration/` vào base; giữ `research_notes/` ngoài bản công bố cho đến khi được xem xét. Kiểm danh sách staged và xác nhận root trước commit. Push lên repo public cần yêu cầu riêng. B không phụ thuộc O13.
+### O13 — Đã kiểm Git Setup cục bộ
+
+Kiểm lại remote trước khi khởi tạo: chưa có ref. Root mới `/home/thanh/Documents/1.Projects/boombaonline`, nhánh `main`, `origin` trỏ URL trên. Base `92be3e105337f99c0cc6d5c9a01462dbc786ec0a` gồm 19 file: `.gitignore`, `gaos_offline/` và `docs/orchestration/`. Runtime, cache, `reports/`, `research_notes/` và `.worktrees/` được bỏ qua. Các thay đổi B sau base ở working tree chính.
+
+Hai nhánh `worktree/gaos-analysis` và `worktree/gaos-qa` tại `.worktrees/analysis` và `.worktrees/qa` cùng base. Manifest 19 file khớp (SHA-256 của JSON canonical ánh xạ path → SHA-256 nội dung: `1855ba6d2681733f519f51734b09446b06163a51e4da9076590b9aed435a4c80`). Tạo file tạm trong analysis không xuất hiện ở main hay qa. Hai bản sao fixture sửa cùng trường ngày theo hai cách: `git merge-file -p` phát hiện một xung đột (exit 1); đối chứng chỉ sửa một bên trả đúng nội dung (exit 0). Cả hai worktree sạch sau thử. Không merge nhánh, không push, không xóa worktree.

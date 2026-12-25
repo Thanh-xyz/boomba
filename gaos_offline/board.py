@@ -42,7 +42,7 @@ class Board(Store):
                 initial = self.one("SELECT data FROM events WHERE task=? AND kind='BACKLOG'", t.id)
                 require(json.loads(initial['data'])['spec'] == digest(asdict(t)), 'contract changed')
             by_id = {t.id: t for t in tasks}
-            order = validate_plan(tasks, self.request())
+            order = validate_plan(tasks, self.request(), mode=self.mode, routes=self.routes)
             for key in order:
                 t = by_id[key]
                 state = self.task(key)['state']
@@ -66,11 +66,12 @@ class Board(Store):
                 pins = self._pins(t)
                 self.db.execute('UPDATE tasks SET epoch=? WHERE id=?', (epoch, t.id))
                 self.db.execute('INSERT INTO attempts VALUES(?,?,?,?,?,?,?,?)',
-                                (aid, t.id, row['revision'], epoch, t.owner, 'OFFERED', now + 30, encode(pins)))
+                                (aid, t.id, row['revision'], epoch, t.owner, 'OFFERED', now + self.ack_seconds, encode(pins)))
                 self.transition(t.id, 'ASSIGNED', attempt=aid)
                 brief = {**asdict(t), 'context_refs': pins, 'scope': [t.output], 'forbidden': ['direct-write', 'network'],
                          'expected_outputs': [t.output], 'checks': list(t.acceptance), 'tools': ['fixture-read'],
-                         'budget': {'seconds': 120, 'max_retries': 2}, 'ack_by': now + 30, 'reviewer': 'reviewer'}
+                         'budget': {'seconds': self.work_seconds, 'max_retries': 2},
+                         'ack_by': now + self.ack_seconds, 'reviewer': 'reviewer'}
                 self.emit(self.attempt(aid), 'dispatcher', t.owner, 'TASK_ASSIGNMENT', brief)
                 offers.append(aid)
             return offers
@@ -84,7 +85,7 @@ class Board(Store):
                 self._end(a, 'CANCELLED', 'REJECTED', reject)
             else:
                 self.emit(a, actor, 'coordinator', 'TASK_ACCEPTED', {'revision': revision})
-                self.db.execute("UPDATE attempts SET status='RUNNING',expires=? WHERE id=?", (self.clock() + 120, aid))
+                self.db.execute("UPDATE attempts SET status='RUNNING',expires=? WHERE id=?", (self.clock() + self.work_seconds, aid))
                 self.transition(a['task'], 'IN_PROGRESS', attempt=aid)
 
     def _end(self, a, status, state, reason):

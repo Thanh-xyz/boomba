@@ -1,6 +1,6 @@
 # Vai trò, kỹ năng và công cụ — danh mục để duyệt
 
-**Đã thử sáu quy trình offline, chưa kích hoạt profile host.** Đọc [kết quả A](offline-validation.md) và [kiến trúc](architecture-proposal.md) để biết quyền, message và điều kiện DONE. Danh mục phân biệt **trách nhiệm** với **phiên model**. Không tạo một agent cho mỗi chức danh hoặc một skill cho mỗi tên.
+**Đã thử sáu quy trình offline và nạp hai profile host dành cho fixture B.** Đọc [kết quả A](offline-validation.md), [adapter B](../../gaos_live/README.md) và [kiến trúc](architecture-proposal.md) để biết quyền, message và điều kiện DONE. Danh mục phân biệt **trách nhiệm** với **phiên model**. Không tạo một agent cho mỗi chức danh hoặc một skill cho mỗi tên.
 
 ## 1. Đội hình tối thiểu
 
@@ -60,7 +60,7 @@ OpenCode V2 khám phá agent dự án tại `.opencode/agents/` và skill tại 
 | Specialist | Kiến trúc hoặc phân tích đa nguồn, cần kỹ năng và tool tương ứng. | Thiếu dữ liệu → hỏi/ghi UNKNOWN, không tăng model vô hạn. |
 | Critical reviewer | Phiên khác tác giả, đọc bản gốc và AC, quyền đọc, kiểm lại độc lập. | Không có reviewer đủ quyền và năng lực → BLOCKED, không tự duyệt. |
 
-**Ràng buộc hiện tại:** người dùng đã chỉ định `worker7/gpt-6.3-astra` đến `worker12/gpt-6.3-astra` cho đợt tìm tư liệu. Sáu ID có trong catalog phiên này. Đề xuất giữ danh sách cho pilot nếu được duyệt; vai trò không gắn chết vào số worker. Catalog không chứng minh inference/giá/quota. Kiểm lại trước launch; không tự thay model hoặc nhà cung cấp ngoài danh sách. Dùng đúng provider/model được chọn trên attempt, ghi model thực tế nếu host trả về, không suy ra từ tên role.
+**Ràng buộc hiện tại:** người dùng đã chỉ định `worker7/gpt-6.3-astra` đến `worker12/gpt-6.3-astra`. [Pilot B](live-validation.md) đã kiểm cả sáu ID qua metadata của phiên thật. Kiểm lại catalog trước khi chạy; không tự thay model hoặc nhà cung cấp ngoài danh sách. Ghi model theo host trả về, không suy ra từ tên role. Catalog không chứng minh giá hoặc quota.
 
 **Gói context:** mục tiêu, AC, giới hạn, revision, tối đa một tóm tắt ngắn, các đường dẫn + mục liên quan và handoff gần nhất. Đọc thêm theo nhu cầu. Đề xuất tối đa 2.500 ký tự tóm tắt đầu vào và 700 ký tự summary trả về; bảng chứng cứ dài lưu artifact. Tại 75% ngân sách đã biết, checkpoint; chạm trần thì bàn giao. Khi host không trả usage, ghi `null`, theo dõi lượt, bytes và thời gian riêng, không quy đổi ra tiền. Tách token đầu vào/ra/cache và phí theo provider, tránh cộng trùng retry. Không giảm mức review để tiết kiệm.
 
@@ -76,8 +76,8 @@ Khảo sát 25/12/2026 tại `boombaonline`: `opencode --version` trả v2.4.6; 
 | `subagent` + sự kiện host · Có | Brief, role, model, session → kết quả và thông báo khi rảnh | Dispatcher X được phép giao; child không ủy quyền tiếp | Tốn lượt, không có kênh ngang mặc định → handoff ngắn và nối phiên qua parent |
 | `opencode.models` · Có | Tên provider/model → danh mục khả dụng | Dispatcher R trước phân công | Catalog không xác nhận inference → BLOCKED nếu model ghim không chạy |
 | `shell`, Python 3, Node, npm · Có | Lệnh có tham số cố định → exit, stdout, thời gian | Runner kiểm thử X, thư mục dự án hoặc fixture, lệnh đã duyệt | Timeout/tài nguyên; không shell cho reviewer → nhận log từ runner |
-| Git `status`, `diff`, `rev-parse` · Có | Path/base → root, baseline, diff | Coordinator, Integration R, giới hạn đúng root | Chưa có HEAD riêng → kiểm manifest tệp mới |
-| Git worktree hoặc `opencode.worktree_*` · Chờ | Repo + base + task → vùng làm việc riêng | Integration X sau xác nhận Git; không tự remove | Dung lượng, config kế thừa → thư mục fixture tách biệt hoặc tuần tự |
+| Git `status`, `diff`, `rev-parse` · Có | Path/base → root, baseline, diff | Coordinator, Integration R, giới hạn đúng root | Kiểm manifest tệp mới cả khi đã có HEAD riêng |
+| Git worktree · Đã thử O13 | Repo + base + task → vùng làm việc riêng | Integration X sau xác nhận Git; không tự remove | Worktree tách file nhưng dùng chung kho Git; không thay sandbox quyền |
 | `websearch`, `webfetch` · Có | Truy vấn/URL → nguồn, metadata, nội dung công khai | Research R khi có quyền truy cập | Phụ thuộc mạng, bài trùng → bản lưu công khai hoặc nguồn người dùng |
 | Google Chrome · Có; browser automation · Chờ | URL được phép → quan sát, screenshot có nguồn | Visual Research R, lưu ảnh cần quyền riêng | PATH có Chrome, không thấy Playwright CLI/module Python; không giả định điều khiển được → ảnh người dùng, link có chú thích |
 | `ffprobe`, `ffmpeg` · Có | Tư liệu được phép → metadata, mốc hình và preview | Research/QA R, xuất tạm X khi được phép | Không mở được video private bằng công cụ này → ghi mức truy cập thực, UNKNOWN |

@@ -30,8 +30,8 @@ def identifier(value):
     return value
 
 
-def intake(request):
-    require(isinstance(request, dict) and request.get('phase') == 'offline-A', 'decision required: phase')
+def intake(request, *, mode='offline-A'):
+    require(isinstance(request, dict) and request.get('phase') == mode, 'decision required: phase')
     identifier(request.get('id'))
     objective = request.get('objective')
     require(isinstance(objective, str) and objective.strip() and len(objective) <= 700, 'invalid objective')
@@ -82,8 +82,8 @@ class Task:
         return cls(**obj)
 
 
-def plan(request):
-    brief = intake(request)
+def plan(request, *, mode='offline-A'):
+    brief = intake(request, mode=mode)
     first, left, right, last = [f"{brief['request_id']}-{i:02}" for i in range(1, 5)]
     inputs = tuple(brief['input_manifest'])
     tasks = [Task(first, 'intake', 'chief', 'Kiểm kê hai thẻ', (), inputs,
@@ -101,15 +101,16 @@ def overlaps(a, b):
     return x == y or x in y.parents or y in x.parents
 
 
-def validate_plan(tasks, request):
-    allowed = intake(request)['input_manifest']
+def validate_plan(tasks, request, *, mode='offline-A', routes=None):
+    allowed = intake(request, mode=mode)['input_manifest']
     ids = {identifier(t.id) for t in tasks}
     require(tasks and len(ids) == len(tasks), 'duplicate or empty task IDs')
     outputs = []
     for t in tasks:
         require(t.kind in ROLES and t.objective.strip(), 'unknown role or empty objective')
         expected = f'analyst-{t.inputs[0]}' if t.kind == 'observation' and t.inputs else ROLES[t.kind]
-        require(t.owner == expected and t.access == 'PROPOSE' and t.model == 'fixture-only', 'role or access denied')
+        target = 'fixture-only' if mode == 'offline-A' else (routes or {}).get(expected)
+        require(t.owner == expected and t.access == 'PROPOSE' and target and t.model == target, 'role or access denied')
         require(t.inputs and set(t.inputs) <= set(allowed), 'unknown input')
         require(len(t.inputs) == (1 if t.kind == 'observation' else 2) and len(set(t.inputs)) == len(t.inputs), 'input count')
         require(t.acceptance == AC[t.kind], 'missing acceptance or check')
@@ -148,11 +149,11 @@ def select(tasks, states, now, deferred):
     return chosen
 
 
-def check_decision(d):
+def check_decision(d, *, mode='offline-A'):
     fields = ('id', 'context', 'alternatives', 'choice', 'rationale', 'consequences', 'author', 'date', 'scope', 'revision')
     require(all(d.get(k) for k in fields) and d['choice'] in d['alternatives'], 'decision incomplete')
-    require(d['author'] == 'owner' and d['scope'] == 'offline-A' and d['revision'] == 1
-            and d['choice'] == 'A', 'approval denied')
+    require(d['author'] == 'owner' and d['scope'] == mode and d['revision'] == 1
+            and d['choice'] == {'offline-A': 'A', 'live-B': 'B'}.get(mode), 'approval denied')
 
 
 def check_handoff(h, task, artifact):
