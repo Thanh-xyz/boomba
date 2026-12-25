@@ -1,0 +1,9 @@
+{
+  "id": "PILOT",
+  "phase": "offline-A",
+  "objective": "Tổng hợp hai thẻ ghi ngày khác nhau; nói rõ điều nào chứng minh được.",
+  "cards": [
+    {"id":"A", "source":"S1", "published":"2018-05-03", "captured":null},
+    {"id":"B", "source":"S1", "published":"2018-06-10", "captured":null}
+  ]
+}

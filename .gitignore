@@ -1,0 +1,10 @@
+# Local evidence and run state are not publication artifacts.
+/research_notes/
+/reports/
+/.agent-state/
+**/__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+/.worktrees/
