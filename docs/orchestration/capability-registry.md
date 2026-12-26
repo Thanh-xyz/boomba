@@ -1,5 +1,9 @@
 # Vai trò, kỹ năng và công cụ — danh mục để duyệt
 
+**GAOS Auto:** [Hướng dẫn chạy nền](../../gaos_auto/README.md) · [skill điều phối](../../.agents/skills/orchestration/gaos-auto/SKILL.md) · [profile xử lý bàn giao](../../.opencode/agents/gaos-research.md). Lệnh `python3 -B -m gaos_auto status` xem hàng đợi nghiên cứu, tách riêng với hai pilot A/B.
+
+**Cập nhật Phase S:** [gaos_skills](../../gaos_skills/README.md) đã có hai quy trình nghiên cứu `gaos-visual` và `gaos-evidence`, bảy công cụ cục bộ, định tuyến theo `Task.kind`, biên nhận SQLite và kiểm thử. Dùng `python3 -B -m gaos_skills list` để kiểm kê môi trường hiện tại. Các bảng dưới đây là đề xuất và ảnh chụp trạng thái ban đầu; chúng không tự cấp quyền cho worker. Áp dụng [quy tắc phiên hiện tại](../../AGENTS.md) cho mỗi lần giao việc.
+
 **Đã thử sáu quy trình offline và nạp hai profile host dành cho fixture B.** Đọc [kết quả A](offline-validation.md), [adapter B](../../gaos_live/README.md) và [kiến trúc](architecture-proposal.md) để biết quyền, message và điều kiện DONE. Danh mục phân biệt **trách nhiệm** với **phiên model**. Không tạo một agent cho mỗi chức danh hoặc một skill cho mỗi tên.
 
 ## 1. Đội hình tối thiểu

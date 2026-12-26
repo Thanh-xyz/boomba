@@ -8,3 +8,5 @@
 .env.*
 !.env.example
 /.worktrees/
+/gaos_inbox/
+/gaos_results/

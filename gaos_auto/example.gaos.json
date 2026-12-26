@@ -1,0 +1,12 @@
+{
+  "objective": "Kiểm tra cách diễn giải một mốc mẫu; chỉ kết luận từ số đo và bản ghi được cung cấp.",
+  "files": {"A1": "example-source.txt"},
+  "steps": [
+    {"id": "sample", "kind": "storyboard-analysis", "inputs": ["A1"], "deps": [],
+     "params": {"index": 10, "step_seconds": 2, "duration_seconds": 240}},
+    {"id": "source", "kind": "evidence-validation", "inputs": ["A1"], "deps": ["sample"],
+     "params": {"rows": [{"id": "O1", "input": "A1", "origin": "Fixture", "locator": "example-source.txt:1",
+       "published": "2018-05-28", "observation": "Thẻ thử ghi mẫu 10 có dấu tròn.", "inference": "UNKNOWN",
+       "confidence": "medium", "rights": "UNKNOWN", "limitations": "Thẻ giả lập, không có video gốc hoặc ngày quay.", "conflicts": []}]}}
+  ]
+}

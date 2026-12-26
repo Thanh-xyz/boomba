@@ -27,9 +27,9 @@ def cli(*args, timeout=20):
     return completed.stdout
 
 
-def check_profiles(agents):
+def check_profiles(agents, names=(PROPOSER, CHECKER)):
     found = {a['id']: a for a in agents}
-    for name in (PROPOSER, CHECKER):
+    for name in names:
         agent = found.get(name, {})
         require(agent.get('mode') == 'primary' and agent.get('steps') == 2, 'profile unavailable: ' + name)
         closed = False
