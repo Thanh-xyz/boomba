@@ -1,0 +1,77 @@
+{
+  "id": "003-resume-r2",
+  "dispatch": {
+    "operator": "Muse",
+    "workdir": "/home/hatch/workspace/projects/boombaonline",
+    "model": "gpt-6.3-astra",
+    "max_parallel": 2,
+    "retries": 0,
+    "preflight": "Muse dùng transport HTTP đã ổn định, từ gốc repo: --plan boomba/gates/003/resume-plan.json --max-parallel 2 --retries 0. Kiểm từng ID worker rảnh và đã ghi nhận bàn giao/dừng phiên trước; mỗi task một phiên mới, không reuse, không dispatch trùng. Trước dispatch kiểm baseline, ba báo cáo r2 cũ và chưa có b-qa.md, recheck.md, manifest.json, local.md. Không chạy lại plan cũ. Timeout/skip/dừng/thiếu bàn giao: BLOCKED, báo Muse, không tự retry."
+  },
+  "common": {
+    "source": "G = boomba/gates/003. Kế thừa nguyên common, snapshot, owners và issues từ G/repair-r2-plan.json (trùng G/repair-plan.json). Chỉ dispatch tasks của resume-plan.json, chỉ writes và depends_on tại đây có hiệu lực. QA B giữ nguyên prompt gốc và chạy độc lập song song với probe B02; không đọc review B r2 đang cập nhật. Không làm lại build, fix, review A, QA A hoặc các phép đo review B đã đạt.",
+    "limits": "Không Git kể cả remote/commit/push/PR/merge, không Web Search, mạng ngoài, cài gói, phát hành, đọc/in env, khóa, bí mật hay mã phòng. Không gọi worker khác. Chỉ test HTTP loopback 127.0.0.1 port:0, dọn fixture trong finally. Không sửa sản phẩm. Không tác giả nào tự nghiệm thu. Bàn giao theo common.handoff của plan r2; completed không phải PASS.",
+    "integrity": "Đối chiếu baseline từ gốc, M2/I/H và chuỗi 6 READY → 3 FIXED; so SHA báo cáo A, không chạy lại. Ngoại lệ duy nhất đối với cấm sửa gate cũ: worker7 chỉ cập nhật G/r2/b-review.md sau khi khớp SHA trước resume. Giữ nguyên toàn bộ phần sau dòng 1, nối phụ lục có dòng 1 cũ, SHA cũ, bằng chứng và kết luận mới; dòng 1 hiện hành là verdict cuối. Các gate sau kiểm được bản cũ bằng cách khôi phục dòng 1 cũ và bỏ phụ lục trong RAM. Không áp SHA cũ lên bản đã cập nhật. Các file mới chỉ tạo nếu chưa có. Không ghi đè khi sai đầu vào."
+  },
+  "baseline": {
+    "files": 61,
+    "M2": "70bcc7952bf3f3d035b24d7ad407b8f71959ed2e270cc6de0a119ea3a6eb734f",
+    "immutable_sha256": {
+      "boomba/gates/003/repair-plan.json": "f60a5f19c5406f2aae11a887de5b039e7278f9f3e2c60258b7f232035fcb49d2",
+      "boomba/gates/003/repair-r2-plan.json": "ba0409dd8d8b2e25df3a84828fcf901ccea09c4aa5b3a08497b1517dc60f84fc",
+      "boomba/gates/003/fix/sync-ui.md": "e5ddbf3f9211c1c1c2fbaaea1871f3e0a090c0d8bdb92dd57d06260185c31618",
+      "boomba/gates/003/fix/recovery.md": "0dcccc448cb8d0d7be6d781b3b5cd13e82e3a0864010fefc62d6aab02fc9a00d",
+      "boomba/gates/003/fix/controls.md": "a4b10f584e9f89bc3b949dff530fc84903858ea15c25d54175bbb73940290889",
+      "boomba/gates/003/r2/a-review.md": "9176117ba87ef819d7912e81d94daed39d931aed71aa026debe0af043c446261",
+      "boomba/gates/003/r2/a-qa.md": "57d8f88350a2e40c9b369626653f4cf85511fdbe92ebd3d604a08f8061a791da"
+    },
+    "review_b_before": {
+      "path": "boomba/gates/003/r2/b-review.md",
+      "sha256": "57f467bdcf170c2497ede3b24600649b4e8da1e114e7059d4d2a82e7bdae6b2a",
+      "status": "BLOCKED",
+      "missing": "P3 B02 qua mount/runtime, không phải finding sản phẩm"
+    }
+  },
+  "tasks": [
+    {
+      "id": "review-b-003-r2-b02",
+      "workdir": "/home/hatch/workspace/projects/boombaonline",
+      "agent": "worker7",
+      "depends_on": [],
+      "idle_timeout": 600,
+      "hard_timeout": 1200,
+      "writes": ["boomba/gates/003/r2/b-review.md"],
+      "prompt": "worker7 · review-b-003-r2-b02, phiên mới. Đọc boomba/gates/003/resume-plan.json (common, baseline, task này) và common/snapshot/owners/issues của repair-r2-plan.json cùng thư mục. gaos-evidence, read/grep, sha256sum, Node 24. Không Git/Web Search/tự nghiệm thu. Chỉ review B runtime9, độc lập QA, không ký A/server. Chỉ được patch boomba/gates/003/r2/b-review.md theo ngoại lệ common.integrity, kiểm SHA cũ và BLOCKED M2 trước; nếu lệch dừng báo Muse. Kế thừa các phép đo đã đạt trên M2, không chạy lại suite/P1/P2/T18/S08. Chỉ bù P3 B02 còn thiếu tại r2/b-review.md:18,26,38. Đọc boomba/spec-001b/flows.md:49–53,136–138,164, app/CONTRACT.md và client/main.mjs:80–125,343–428 dưới boomba. Dùng set -eo pipefail; timeout 60s node --input-type=module - với fixture stdin tĩnh tự viết, import mount thật và create,step trực tiếp, DOM/đồng hồ/transport mô phỏng, không hook module, eval hay Function. Qua phím và poll của mount gửi 1..4, giữ phản hồi input 4, timeout 5000 ms T43, kiểm khóa và giữ mốc, T45 retry chỉ state, T24 snapshot hợp lệ cùng ghế, ý định mới mới gửi 5. Giữ ACK 5; cho transport trả ACK 4 {ok:true} muộn dù đã abort, ghi nhận thực sự resolve và flush. So trước/sau ACK cũ: không đổi sân/tick/HUD/trạng thái chờ, không phát lại 4, không mở khóa 5; thử nhập và poll tick mới khi 5 còn pending phải 0 input 6, chỉ state hợp lệ đổi sân. Đối chứng ACK 5 đúng không đổi sân, sau đó nhập chủ động ở tick mới gửi đúng một seq 6. Ghi trace thứ tự request/timeout/ACK, số đo, assertion, mã tái hiện và giới hạn mô phỏng; không tính fixture tĩnh hay test tác giả thay probe. Chỉ đổi dòng 1 sang PASS <M2> khi probe exit 0 đủ chứng cứ, phần review cũ còn hợp lệ, không drift/lỗi mở. Thiếu đo giữ BLOCKED, sai hành vi thực ghi FINDINGS; không sửa code. Nối phụ lục theo common, phân biệt blocker cũ và verdict hiện hành. Bàn giao SHA mới cho Muse."
+    },
+    {
+      "id": "qa-b-003-r2",
+      "workdir": "/home/hatch/workspace/projects/boombaonline",
+      "agent": "worker8",
+      "depends_on": [],
+      "idle_timeout": 600,
+      "hard_timeout": 1200,
+      "writes": ["boomba/gates/003/r2/b-qa.md"],
+      "prompt": "worker8 · qa-b-003-r2. Đọc và tuân thủ common, snapshot, owners, issues và writes của task này trong boomba/gates/003/repair-plan.json. gaos-evidence + read + Node. Chỉ ghi boomba/gates/003/r2/b-qa.md, cấm sửa mọi file khác; không Git/Web Search/tự nghiệm thu. Kiểm 3 FIXED G/fix và M2. Chỉ QA B (runtime9/hud10/practice12), không ký A/app; không dựa kết luận reviewer. Chạy timeout 60s node --test boomba/client/test/*.test.mjs boomba/next-001c/client/*.test.mjs boomba/next-002/intent/*.test.mjs boomba/next-002/drill/*.test.mjs, cần giữ 92 gốc + regression, 0 fail/skip/todo/cancel. INFRA-BROWSER r1/b-qa.md:13 đã chặn: không retry/né policy. Đọc và chạy nguyên khối JS dòng 54–215 theo dòng 51 qua stdin với pipefail; cần exit 0, done=6, bad=[], CRB-1 join trễ → đúng 1 leave, 0 state, ACK và closed/null. Đo bổ sung độc lập hai phía thay ghế/ready/hủy đúng 1 công bố có nghĩa, 0 lặp/giật focus; giữ Enter qua back lobby 410 ms và replay nhanh không tạo/join tới nhấn mới. Probe riêng các ID 02–05 theo r1/b-review.md:12–15 kể cả ranh giới 5 s, trạng thái cũ và khôi phục lỗi; không sửa harness để né lỗi. Bàn giao PASS/FINDINGS/BLOCKED theo common với số đo từng ID và alias, phân biệt FALLBACK DOM + HTTP thật với browser/AT chưa đo. PASS chỉ khi đủ bằng chứng, không lỗi mở và M2 không đổi."
+    },
+    {
+      "id": "recheck-003-runtime",
+      "workdir": "/home/hatch/workspace/projects/boombaonline",
+      "agent": "worker12",
+      "depends_on": ["review-b-003-r2-b02", "qa-b-003-r2"],
+      "idle_timeout": 600,
+      "hard_timeout": 1200,
+      "writes": ["boomba/gates/003/r2/recheck.md"],
+      "prompt": "worker12 · recheck-003-runtime, phiên mới. Đọc boomba/gates/003/resume-plan.json (common, baseline, task này) và tuân thủ common/snapshot/owners/issues cùng prompt recheck-003-runtime trong repair-r2-plan.json cùng thư mục. Chỉ tạo boomba/gates/003/r2/recheck.md. Không Git/Web Search/tự nghiệm thu. Chỉ recheck runtime9, không ký practice/A/QA của mình. Sau cả hai gate B, kiểm 3 FIXED, 4 PASS cùng M2 (A giữ nguyên, B hai người độc lập), SHA và phụ lục review B có trace B02 qua mount: ACK 4 muộn khi 5 đang chờ, không mở khóa/đổi state và có đối chứng; thiếu/sai ghi BLOCKED ngay, không chạy test. Đối chiếu 6 ID và 2 alias, M2/D/SHA. Nếu đủ điều kiện chạy đúng một lượt timeout 60s node --test boomba/client/test/client.test.mjs boomba/client/test/runtime003.test.mjs; đủ 14 cũ gồm 3 CRB-1, 8 runtime cũ và regression 6 ID, 0 fail/skip/todo/cancel, không drift. Không chạy lại probe dài, QA hay build. Bàn giao PASS/FINDINGS/BLOCKED theo common."
+    },
+    {
+      "id": "local-003-manifest",
+      "workdir": "/home/hatch/workspace/projects/boombaonline",
+      "agent": "worker11",
+      "depends_on": ["recheck-003-runtime"],
+      "idle_timeout": 600,
+      "hard_timeout": 1200,
+      "writes": ["boomba/gates/003/manifest.json", "boomba/gates/003/local.md"],
+      "prompt": "worker11 · local-003-manifest, phiên mới. Đọc boomba/gates/003/resume-plan.json (common, baseline, task này) và tuân thủ đầy đủ common/snapshot/owners/issues và prompt local-003-manifest của repair-r2-plan.json cùng thư mục, gồm schema manifest, số đo và kiểm chứng. Chỉ tạo boomba/gates/003/manifest.json rồi boomba/gates/003/local.md kể cả khi có BLOCKED/FINDINGS. Không Git/Web Search/tự nghiệm thu; tổng hợp cơ học local, không duyệt sync của mình hay thay verdict. Kiểm 61 SHA, M/I/H, 6 D, 6 READY → 3 FIXED → 4 PASS r2 → PASS recheck runtime trên M2. Ghi SHA cả ba plan, lịch sử BLOCKED → verdict hiện hành của cùng review B (SHA trước/sau, phụ lục B02 qua mount và trace ACK 4/5), không đếm thành hai gate. Chỉ READY local nếu toàn bộ chuỗi, từng ID/alias và bằng chứng khớp; còn thiếu, lỗi mở, drift hoặc kiểm thất bại phải BLOCKED, nêu ID/owner/bước sau. Kiểm python3 -B -m json.tool boomba/gates/003/manifest.json > /dev/null và đối chiếu độc lập path/SHA/số lượng/verdict/M2. local.md dòng 1 READY hoặc BLOCKED, SHA manifest cuối, giới hạn và bàn giao Muse → orchestrator đối chiếu độc lập, không tích hợp/phát hành."
+    }
+  ]
+}

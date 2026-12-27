@@ -1,0 +1,108 @@
+{
+  "rows": [
+    {
+      "id": "O01",
+      "input": "A1",
+      "origin": "CuongTrinh",
+      "locator": "R4 L11-15,18; https://www.youtube.com/watch?v=hkW80JDeLAA&t=16s (00:16–00:30)",
+      "published": "2018-05-28",
+      "observation": "R4 ghi ở sân tuyết: bóng mắt trắng và nút khác tại mẫu 00:20; nón và nút bom lại hiện ở 00:22; nón đổi vị trí ở 00:26 và 00:30.",
+      "inference": "Có thể cùng nhân vật trở lại hoạt động; không xác định nguyên nhân.",
+      "confidence": "medium",
+      "rights": "UNKNOWN",
+      "limitations": "Qua báo cáo; mẫu cách 2 giây, không thấy bấm hay tên rõ. Ngày đăng clip, không phải ngày quay/build. Không có giấy phép tái sử dụng.",
+      "conflicts": []
+    },
+    {
+      "id": "O02",
+      "input": "A1",
+      "origin": "CuongTrinh",
+      "locator": "R4 L11,16-18; https://www.youtube.com/watch?v=hkW80JDeLAA&t=202s (03:22–03:32)",
+      "published": "2018-05-28",
+      "observation": "R4 ghi sân chia tư: bóng có vòng và nút đổi ở 03:28; nón cùng nút bom hiện lại ở 03:30; nón sang trái ở 03:32.",
+      "inference": "Gợi thay đổi trạng thái, không xác nhận được cứu.",
+      "confidence": "medium",
+      "rights": "UNKNOWN",
+      "limitations": "Cùng clip O01, bước 2 giây phát danh nghĩa, không có log thao tác hay quyền tái sử dụng được cung cấp.",
+      "conflicts": []
+    },
+    {
+      "id": "O03",
+      "input": "A1",
+      "origin": "CuongTrinh",
+      "locator": "R4 L11,20; https://www.youtube.com/watch?v=hkW80JDeLAA&t=214s (03:34–03:38)",
+      "published": "2018-05-28",
+      "observation": "R4 ghi bóng kèm vệt cờ ở dưới phải trong khi nút vẫn là bom.",
+      "inference": "Thấy bóng bất kỳ trên sân không đủ dự báo nút đổi.",
+      "confidence": "medium",
+      "rights": "UNKNOWN",
+      "limitations": "Mẫu cách 2 giây, có thể là người khác; không phủ định O01 hay O02. Không có giấy phép tái sử dụng.",
+      "conflicts": []
+    },
+    {
+      "id": "O04",
+      "input": "A1",
+      "origin": "HAYEN",
+      "locator": "R4 L24,29,33; https://www.youtube.com/watch?v=4xqF8oYShu0&t=58s (00:58–01:04, F)",
+      "published": "2017-11-28",
+      "observation": "R4 ghi Bắc Cực 5: vật tròn còn khi người dịch đi, rồi giao điểm vàng tại chỗ đó.",
+      "inference": "Phù hợp giả thuyết đặt bom rồi rời vị trí.",
+      "confidence": "medium",
+      "rights": "UNKNOWN",
+      "limitations": "Mẫu F cách 1 giây; không thấy thao tác, không đo ngòi, không xác nhận bản 2018. Không có giấy phép tái sử dụng.",
+      "conflicts": []
+    },
+    {
+      "id": "O05",
+      "input": "A1",
+      "origin": "NhoxBoomer",
+      "locator": "R4 L39,42; https://www.youtube.com/watch?v=5M0Er2tCzj4&t=1360s (22:40–23:00)",
+      "published": "2018-05-21",
+      "observation": "R4 ghi dải nâu từ vắng mặt sang xuất hiện ở biên rồi dài thêm trên sân hai hồ chữ L.",
+      "inference": "Có thể là biến đổi sân cuối lượt.",
+      "confidence": "medium",
+      "rights": "UNKNOWN",
+      "limitations": "Mẫu cách 10 giây, thiếu giờ HUD chính xác và tác động lên người chơi. Không có giấy phép tái sử dụng.",
+      "conflicts": []
+    },
+    {
+      "id": "O06",
+      "input": "A1",
+      "origin": "NhoxBoomer",
+      "locator": "R4 L39,41; https://www.youtube.com/watch?v=50gZm2Jke68&t=1320s (22:00–22:20)",
+      "published": "2018-08-19",
+      "observation": "R4 ghi biên cỏ rồi dải nâu ở 22:10, đến 22:20 đã đổi thẻ.",
+      "inference": "UNKNOWN",
+      "confidence": "medium",
+      "rights": "UNKNOWN",
+      "limitations": "Mẫu cách 10 giây; cùng kênh, kiểu sân O05. Không biết nguyên nhân kết thúc hay quyền tái sử dụng.",
+      "conflicts": []
+    },
+    {
+      "id": "O07",
+      "input": "A1",
+      "origin": "TaiPhan",
+      "locator": "R4 L44-46; https://www.youtube.com/watch?v=9CNARB9knhw&t=3200s (53:20–53:40)",
+      "published": "2018-06-12",
+      "observation": "R4 ghi sân bốn hồ còn ô xanh cạnh trên khi HUD 0:05; 00:00 sau đó nằm trong hộp Đang tìm trận.",
+      "inference": "Không thể lấy đồng hồ tìm trận làm thời điểm kết thúc trận.",
+      "confidence": "medium",
+      "rights": "UNKNOWN",
+      "limitations": "Bước 10 giây; khác sân O05/O06, không biết trận qua 0 hay không. Không có giấy phép tái sử dụng.",
+      "conflicts": []
+    },
+    {
+      "id": "O08",
+      "input": "A1",
+      "origin": "TaiPhan",
+      "locator": "R4 L73; https://www.youtube.com/watch?v=IQczrfzP6Rk&t=50s (00:50–01:20)",
+      "published": "2018-07-02",
+      "observation": "R4 ghi hai ô phụ kiện sáng, chuyển ra ngoài game rồi hai ô tối.",
+      "inference": "UNKNOWN",
+      "confidence": "medium",
+      "rights": "UNKNOWN",
+      "limitations": "Bước 10 giây, đoạn gián cách; không phân biệt tháo với chưa tải. Không có giấy phép tái sử dụng.",
+      "conflicts": []
+    }
+  ]
+}

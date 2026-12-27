@@ -1,0 +1,38 @@
+FINDINGS 12d7bb6fb42c50dbab75d9a89ae24a6a453763592e67046a23c8497bb1b440dd
+
+worker7 · review-b-003 R1 · READ/PROPOSE · Chỉ ghi `boomba/gates/003/r1/b-review.md`. Không ký A, không nghiệm thu. Đường dẫn mã dưới `boomba/client/`.
+
+## Phát hiện và điều kiện đóng
+
+Cả 6 ID giao **worker9/runtime**; file sửa `main.mjs` và thêm hồi quy `test/runtime003.test.mjs` cho từng ca dưới đây, giữ đủ 14 ca và 3 CRB-1 trong `test/client.test.mjs`. Không cần đổi server, sync, HUD hay practice.
+
+| ID · mức | Tái hiện → thực tế | Mong đợi để đóng |
+|---|---|---|
+| B-REVIEW-003-01 · cao | P2/D01,B06: chủ nhanh nhận over, focus replay, Enter → menu, focus create. Keydown Enter `repeat:true` không bị chặn; mô phỏng kích hoạt mặc định của button làm số create **1→2**. `main.mjs:180,417–425,459–461,482–487`. | Giữ Enter qua replay/back không tạo/join lại, chỉ lựa chọn mới mới POST; kiểm cả phím và click. Đây là mô phỏng mặc định, chưa đo browser. |
+| B-REVIEW-003-02 · cao | P2/D02,B07: nhận tick 12 tại 0 ms; 49 poll tick 9 mỗi 100 ms, poll tại 5000 ms treo tới 8000 ms rồi trả 13. Tại 6000 ms retry vẫn ẩn, nhận KeyD; lúc 8000 ms phát **1 input**. `main.mjs:303,326–341,359–367` chỉ xét hạn ở nhánh vừa nhận stale. | Đủ 5 s không có snapshot dùng được do chuỗi lùi phải khóa và vô hiệu poll, kể cả đang chờ; 0 input dù trả mới muộn. Retry chỉ state, giữ tick/seq, cần nhấn mới. |
+| B-REVIEW-003-03 · vừa | P2/T44: play tick 10 → ẩn → hiện, giữ state mới. Status đang đồng bộ nhưng sân và HUD cũ còn hiện, **0** nhãn lần xác nhận trước (`main.mjs:141–148,297–306,446–456`). | Ẩn hoặc ghi rõ lần xác nhận trước cho toàn bộ dữ liệu giữ lại tới khi nhận snapshot hợp lệ; không mở input sớm. Xem `flows.md:59,137`. |
+| B-REVIEW-003-04 · vừa | P2/T20,22: join 409 báo lỗi, focus mã nhưng xóa giá trị. Back khi create chưa trả, thả 200 muộn: 0 state/leave, **0 cảnh báo** về cấp phòng chưa xác nhận. `main.mjs:167–188,244–260,390–414`. | Từ chối join cho sửa tại chỗ, không log/lưu bền mã. Hủy create nói rõ chỉ dừng tại máy, không suy đã hủy phía phòng, không tự gửi lại. Kiểm nhanh và lobby, lỗi cũ không ghi đè lượt mới. |
+| B-REVIEW-003-05 · vừa | P2/T10: local Space, 17 bước tới over, cho `loadCore` lần 2 reject khi replay. Về menu, mất kết quả dù có báo lỗi (`main.mjs:183–185,225–233,482–487`). | Replay lỗi giữ khung và chữ kết thúc chưa xác định, báo lỗi, vẫn cho replay/menu, không khôi phục lệnh. |
+| B-REVIEW-003-06 · vừa | P1/D01: khi ghế kia ready, roster đổi nhưng **0** thay đổi status; `main.mjs:278–293,332,354–357` bỏ `announce` từ `sync.mjs:69–71`; `index.html:56–60` chỉ status là vùng công bố, roster/HUD không live. | Main công bố thay đổi chiếm ghế/ready/hủy có ý nghĩa đúng một lần; poll giống nhau không lặp. Không biến HUD theo tick thành vùng live. Chưa đo bằng trình đọc màn hình. |
+
+**Khác biệt cần phân định, không tự nới CRB-1:** D02/T17–18 không suy ghế từ vai trò, nhưng 001 `server/HANDOFF.md:12` cố định nhanh 0/1. `main.mjs:249–252,283` ràng buộc vai trò cả khi đang kết nối; P2 create nhanh trả ghế 1 → lỗi, 0 state. Không thấy server 003 trả đảo ghế. Giữ kiểm ghế lobby và join trễ bất hợp lệ (`client.test.mjs:407–428`); orchestrator chốt phạm vi ca giả định này. T49–50,56–57 không đầy đủ như đề xuất: over xóa member, không có kiểm tra thủ công; 003 ưu tiên không leave sớm và lượt mới qua menu (`main.mjs:206–215,478–487`, `app/CONTRACT.md:59`).
+
+## Lệnh, thứ tự và số đo từ gốc · Node v24.22.1
+
+1. `set -eo pipefail; find boomba -type f ! -path 'boomba/gates/*' -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum` trước và sau → exit 0, 61 file, M dòng đầu không đổi. D thay `find` bằng `printf '%s\0'` trên danh sách chính xác từng owner. So `sha256sum` nguyên byte với SHA **sau** và dòng READY `gates/003/build/{server,app,runtime,hud,sync,practice}.md`: exit 0, 17/17 file, 6/6 D, tác giả 7/8/9/10/11/12 đúng thứ tự. D nhóm B:
+
+   - runtime :1,9–11 `cf1211f64a4a1002537f908ddeeded7ae1c2928c4e19ed83ac592c019596b0c8`
+   - hud :1,13–16 `03fe6500c9ba51fa752b126b0806548129ff03397ad956446a7fcbf2210165cc`
+   - practice :1,9–11 `5cad9ef162eb862726b21db1c595f27de1807e4ee176a0bf89e921de445598c0`
+2. `timeout 60s node --test boomba/client/test/*.test.mjs` không hook, pipefail chỉ xuất tổng → exit 0, **55/55**, fail/skip/todo/cancel 0/0/0/0, 502.151592 ms. 14 cũ + runtime 8 + HUD 9 + practice 10 + sync 14 (không ký sync).
+3. P1 `timeout 60s node --input-type=module -` stdin → exit 0, **20/20**, 0 lỗi. `start({port:0})` HTTP 127.0.0.1, DOM/Canvas và interval client mô phỏng từ ID HTML, auto-mount một lần + tab hai `mount`, core/module thật. Luyện phải ×3, trái → chết dù k=3; create reset canvas/chuỗi. Khách nhanh join → state ×2 → input seq 1 → state → leave (6 HTTP 200, membership khớp). Giữ phản hồi sau đọc HTTP, chuyển local tick 1, thả state rồi giả lập mất ACK input và leave: **0 đổi UI, 0 POST cũ thêm**, chủ thấy closed. Lobby chủ 1/khách 0, bật/hủy/bật, khách ready, cả hai focus sân, chủ rời → khách closed. `finally` pagehide, đóng app, timer 0.
+4. P2 cùng lệnh stdin → exit 0, **7 kịch bản đo**, không phải 7 ca đạt; kết quả ở bảng và T17. Dùng Element `test/runtime003.test.mjs:20–60`, `mount` và module thật, transport/đồng hồ đơn điệu giả, interval bước 100 ms, Promise giữ phản hồi, mô phỏng click Enter nếu không preventDefault. `finally` dọn 7 ngữ cảnh, timer 0.
+5. **BLOCKED P3 bổ sung** cùng lệnh stdin → exit 1 trước đăng ký cleanup (0 fixture, không app/timer): `Function` dựng từ `runtime003.test.mjs:20–114` thiếu binding `create,step` cho mặc định :62. Không retry, không tính là phép đo B02/T18/S08. Không dùng P3 thay P1/P2 hoặc suite.
+
+## Đối chiếu và nguồn
+
+- `gates/002/integration.md:33–53`, `client/HANDOFF.md:5–13`, `gates/003/build/runtime.md:18–27` → `test/client.test.mjs` đủ 14: :123 HTML, :134 lớp vẽ, :158 nhấn mới/idle/blur, :203 core 0/1/null giữ khung, :231 tạo/seq, :262 join/menu/seq mới/closed, :291 poll khi chờ ACK và 409, :320 lỗi khóa/retry, :348 lỗi input/hết giờ, :374/407/430 CRB-1 dọn đúng một lần/từ chối/cách ly, :453 state trễ, :473 import/create/input/leave trễ. Kỳ vọng đổi theo D01/D04, không lấy thắng/hòa từ UI; `test/runtime003.test.mjs:116–164,192–262,282–324` kiểm over, stale, retry và true/false riêng, không duyệt K03.
+- `app/CONTRACT.md:7–26,43–76`, `spec-001b/flows.md:41–59,84–94,100–157,163–170`. `index.html:8,17–65,73–85`, `style.css:12,84,102–124`, `main.mjs:1–12,80–89,127–139,417–457,490`: nhãn/phím ghế khớp, focus, tab, module thật; `hud.mjs:3–33` textContent, không winner; `practice.mjs:6–10,28–39,54–79,92–129` đi qua drill, reset khi rời menu :398 main. HANDOFF `next-001c/{client:11–17,rooms:7–20,core:7–9}`, `next-002/{intent:9–22,projection:7–11,drill:7–9}`. Không phải browser E2E.
+- SHA-256 các nguồn local khớp sổ `gates/003/build/runtime.md:39–54` và `practice.md:32`. `docs/research/feature-evidence-matrix.md:20–35`, `docs/research/gameplay-events-r4.md:7–48` = `reports/Giải mã diễn biến trận Boom Bá.md` một nguồn; `research_notes/Giải mã diễn biến trận Boom Bá/{A-bombs,B-endgame,C-rescue}.md:1–7` cùng nhóm. Tin cậy vừa cho mô tả mẫu vật/tia, thấp cho luật; mẫu không liên tục, thời gian phát khác HUD, Cường Trịnh 28/05/2018 UTC+7 là ngày đăng, giờ UTC/bản quay và quyền tái dùng UNKNOWN. Ghế/ready, tầm, ngòi, dây chuyền, đồ, hòa là local/suy luận; lịch sử 2018 UNKNOWN. Không thấy thêm kẹt/cứu, kinh tế, thưởng hay tài sản ngoài.
+
+**Tiếp:** orchestrator chuyển ID cho worker9 và giao QA/review độc lập sau sửa, kiểm lại bàn phím/trình đọc thật và phần P3 còn thiếu. Muse (lịch sử riêng): có nguồn chính chủ hoặc YouTube liền hình xác định bản Việt 2018 cho thao tác ready/rời, cứu và qua HUD 0 tới kết quả không?

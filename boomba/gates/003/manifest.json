@@ -1,0 +1,712 @@
+{
+  "status": "READY",
+  "scope": "local-only",
+  "version": "003-manifest-pr",
+  "task": "003-manifest-ready",
+  "worker": "worker11",
+  "mode": "READ/PROPOSE; tổng hợp, không ký sync",
+  "M0": "12d7bb6fb42c50dbab75d9a89ae24a6a453763592e67046a23c8497bb1b440dd",
+  "M2": "70bcc7952bf3f3d035b24d7ad407b8f71959ed2e270cc6de0a119ea3a6eb734f",
+  "I": "df5f8820f00d859eb07570f640cb6961e4d79c2ad2bde8100a5b236974bcab35",
+  "H": "01c64941e4262523581a15de26bf3450bbc528522917a50fa3292dc764741ffe",
+  "files": [
+    {
+      "path": "boomba/app/CONTRACT.md",
+      "sha256": "8ae793c9400b74db5f5025d61c77d1c379b29a6edd6eeac2adb878eb988c4e5b"
+    },
+    {
+      "path": "boomba/app/HANDOFF.md",
+      "sha256": "5548a656fc81f25060c78fd9149b84e1cce855f232039abc643451eabb6f94d9"
+    },
+    {
+      "path": "boomba/app/README.md",
+      "sha256": "0d7307878f300f1d7debf93a0bc619a873a3cb5112ea226bee35f2ae4178a0e3"
+    },
+    {
+      "path": "boomba/app/ROADMAP.md",
+      "sha256": "453bceb11dba6bb3806835a7ea888105cafa2098fda1f91eff364b5ece76ac0b"
+    },
+    {
+      "path": "boomba/app/start.mjs",
+      "sha256": "ee2d881c3931796ed60beb718eabc1fb9c9071532105895881d739f9b7c60df9"
+    },
+    {
+      "path": "boomba/app/test/assets003.test.mjs",
+      "sha256": "157e8eb52a70081a37443aa962665e2eed3a1f4aeb69f2cd0092c608fbd0e45f"
+    },
+    {
+      "path": "boomba/app/test/loopback.test.mjs",
+      "sha256": "4c34259f3acec73e3b784dfbb775abec3a0df2473a25968d3e0ee7b2639b2d57"
+    },
+    {
+      "path": "boomba/app/test/start.test.mjs",
+      "sha256": "d054d581fe296515579a43426d615b5d9a895aa3b77f3c57af507076e963420e"
+    },
+    {
+      "path": "boomba/client/HANDOFF.md",
+      "sha256": "91197da3ef5019e1633b7960cb675bf5480612332bb99d54617d0c974f80ba1c"
+    },
+    {
+      "path": "boomba/client/hud.mjs",
+      "sha256": "e3ad5b1f5a9c54d2a8b22456aa4766013455baa94a7ef046e387a50b6ae05bb9"
+    },
+    {
+      "path": "boomba/client/index.html",
+      "sha256": "fce7ec28ef32ed859fd3c2c2988b57ab5579f6f9c51506f930924ecd37893053"
+    },
+    {
+      "path": "boomba/client/main.mjs",
+      "sha256": "f77dd5fecc6bfc0b9dc26f34f7336706d2ba4c8064f30fe8b142ce9e311ffc85"
+    },
+    {
+      "path": "boomba/client/practice.mjs",
+      "sha256": "6f243b3275e87c0383b8d4ee69d2466d403a215ae60cc56cd62d388421ba3a92"
+    },
+    {
+      "path": "boomba/client/style.css",
+      "sha256": "338bf20d91c1e246785d19dbd471a5018dec2dc4ced7acbb8d492c1d5b20a6eb"
+    },
+    {
+      "path": "boomba/client/sync.mjs",
+      "sha256": "fc76c8f845efcd051a93820b2f4c9d1a1be4c9b16c3425de5e1ca87c8f20b9fb"
+    },
+    {
+      "path": "boomba/client/test/client.test.mjs",
+      "sha256": "d6bbb5aa681545010e61f17cb03aa3c7ac211aec0d6644c4394cf4c5888559ef"
+    },
+    {
+      "path": "boomba/client/test/hud.test.mjs",
+      "sha256": "8ecaa66f1dd61dcddbe67abebcd1c3f8777b78a5eb8a88d25c2b28c01ec1424d"
+    },
+    {
+      "path": "boomba/client/test/practice.test.mjs",
+      "sha256": "a8f235abff2024f7b12bd8e0075465633e24bf4eac03b65dada2d9264aad55bb"
+    },
+    {
+      "path": "boomba/client/test/runtime003.test.mjs",
+      "sha256": "f1ff8dd2c99920d28d581f7a80304b5887649ed087c0a783ae68880290b74660"
+    },
+    {
+      "path": "boomba/client/test/sync.test.mjs",
+      "sha256": "9978c4e8c417241372247ff0250ce8c23996708bbf2b7b510dee7b6c197c2faa"
+    },
+    {
+      "path": "boomba/core/HANDOFF.md",
+      "sha256": "28301e01e5aeb1d760cd61fd51b269588c7123260b068c8f0d14ecc7ade708f6"
+    },
+    {
+      "path": "boomba/core/index.mjs",
+      "sha256": "5c1b21bd08d27c43e03765c8bb4eea2cde2515ac7b7306383d698e00d2ad5210"
+    },
+    {
+      "path": "boomba/core/test/core.test.mjs",
+      "sha256": "6cda2be95cee442c5dd45c5e55d780b1ad2324c87cfaa6e964a69cd686ab1b5a"
+    },
+    {
+      "path": "boomba/core/test/replay-boundary.test.mjs",
+      "sha256": "69705fccd53bc15cfe92d81a227a6cdb62d35a50e073efb368b0df797447f8fc"
+    },
+    {
+      "path": "boomba/evidence-play/HANDOFF.md",
+      "sha256": "11f2a96d32e522f1ce3825fd69104e64d41ec4f26888ea8a28862548789b0844"
+    },
+    {
+      "path": "boomba/evidence-play/proposal.md",
+      "sha256": "a2c043a9c96d321c9d7c10cd4cec292f59e988506452cdb743f7c5ccfc4397d9"
+    },
+    {
+      "path": "boomba/evidence-play/rows.json",
+      "sha256": "458b9438569c9f2b0b2cf45070d8f0183046ccb018cdf236d3aaa2663d1b9e4c"
+    },
+    {
+      "path": "boomba/evidence-systems/HANDOFF.md",
+      "sha256": "fd8fc36972b385ba6b48b1e08d552668ff6ea25200af4104d1e5211d86f358c0"
+    },
+    {
+      "path": "boomba/evidence-systems/proposal.md",
+      "sha256": "de1ca10de64f074d5bd8e8062c6e18ed352c21d549236428bccff4869e6efff9"
+    },
+    {
+      "path": "boomba/evidence-systems/rows.json",
+      "sha256": "51bce6f3cbe8763bf84dae10091842dfca2c558b19560b929f11ae5cfe6e52c0"
+    },
+    {
+      "path": "boomba/next-001c/client/HANDOFF.md",
+      "sha256": "1944e3e1772898b71a707c47e76ceb68d42a6cd4842d8dfb5ece1090f289f2a3"
+    },
+    {
+      "path": "boomba/next-001c/client/result.mjs",
+      "sha256": "724aee3d37be2accbb6b1d98e6a97333dc8a1dda6124d92103f20b01f4d5d1c3"
+    },
+    {
+      "path": "boomba/next-001c/client/result.test.mjs",
+      "sha256": "07853856d0e8ce10726cfa87dab60ae587e0c729fd162246df0e9f5cbbea664f"
+    },
+    {
+      "path": "boomba/next-001c/core/HANDOFF.md",
+      "sha256": "688d9a070c46dc5411a2596f92fe679fdd4ec0c860cce7aa7334f53061eaae18"
+    },
+    {
+      "path": "boomba/next-001c/core/replay.mjs",
+      "sha256": "0424245bea457baf4083e2aba3a8695277958467cc40006a555894160453134a"
+    },
+    {
+      "path": "boomba/next-001c/core/replay.test.mjs",
+      "sha256": "3c63e31483fd9cfe7494c7724621f3eab0cf1707763cb16f0a25caebba7c0459"
+    },
+    {
+      "path": "boomba/next-001c/harness/HANDOFF.md",
+      "sha256": "9c772489d97313ed788759dc0a4b7e98384214d1358758577b6738bf6a1a8ae3"
+    },
+    {
+      "path": "boomba/next-001c/harness/resync.test.mjs",
+      "sha256": "d9cd2c6704d02fd4f970a60a598d4243d0cb65f99df3c2206da2b50755b5f130"
+    },
+    {
+      "path": "boomba/next-001c/rooms/HANDOFF.md",
+      "sha256": "3839707001cd48251dd527c23e14809c613d3b967811cef0fedca4574a18982e"
+    },
+    {
+      "path": "boomba/next-001c/rooms/transition.mjs",
+      "sha256": "5a2495839048f67bf71dbd3735b96be42dd7b09c693e9e402baffd244043b2f6"
+    },
+    {
+      "path": "boomba/next-001c/rooms/transition.test.mjs",
+      "sha256": "cb51ded4240f01cd077965a6f11f71ad306ea714b16e561da2e58e97ba4f899e"
+    },
+    {
+      "path": "boomba/next-002/drill/HANDOFF.md",
+      "sha256": "b1004562137bab53599405c0de406f5767dddefd4196e6560b30fbf111a8e3c2"
+    },
+    {
+      "path": "boomba/next-002/drill/drill.mjs",
+      "sha256": "5b89ebf0c72e546815daede914adbc3fd74e40e4cb733b8945219fe01512f98b"
+    },
+    {
+      "path": "boomba/next-002/drill/drill.test.mjs",
+      "sha256": "a100c8b6e791620d081b091919a05b02ece2db040cc0289d7b2f1eb1cafbeeff"
+    },
+    {
+      "path": "boomba/next-002/intent/HANDOFF.md",
+      "sha256": "a228c93d72a1c90a022669bc793a7ddf5ec6244a27bc12b672ec8719f5c399c4"
+    },
+    {
+      "path": "boomba/next-002/intent/intent.mjs",
+      "sha256": "817ed62af1a6dc91c401388f38deeff8b13fc3bed7cfdb928deb6dd575021383"
+    },
+    {
+      "path": "boomba/next-002/intent/intent.test.mjs",
+      "sha256": "b6ae3c2e9c2a2ddedf9a5dc11104725b512d9d8c057e65653977b2d899b47adc"
+    },
+    {
+      "path": "boomba/next-002/parity/HANDOFF.md",
+      "sha256": "e0b02c87fac40f0e9b311b18dbe7528e9491f2c499587601ce4f6cee0b9ff96f"
+    },
+    {
+      "path": "boomba/next-002/parity/parity.test.mjs",
+      "sha256": "21d18ff0c10ba1527b54aa7d16c798cdc22b06a71554fffd7f683feb9f60e4a7"
+    },
+    {
+      "path": "boomba/next-002/projection/HANDOFF.md",
+      "sha256": "f165684da4c8eb50767bdf6fb23912b19c24dd7c2308e46b8dd60f2a3f74115f"
+    },
+    {
+      "path": "boomba/next-002/projection/project.mjs",
+      "sha256": "c68ca248535ab4469fea301f9b0433dc61f2889199ce526245fd1d14ee199841"
+    },
+    {
+      "path": "boomba/next-002/projection/project.test.mjs",
+      "sha256": "9e36260533884ab4b229e313082120be11541d8bdb7e2cb4ff7136ba89c740ad"
+    },
+    {
+      "path": "boomba/next-002/rules/HANDOFF.md",
+      "sha256": "d3ade2f0e9885b7457eec0865748ee795285b506de492e91860845a5681c802f"
+    },
+    {
+      "path": "boomba/next-002/rules/cases.test.mjs",
+      "sha256": "6079c45e634280e58c637123733ec26dee33f74698e2782d03bff4f4b6f6fafa"
+    },
+    {
+      "path": "boomba/server/HANDOFF.md",
+      "sha256": "d220cf3c04243d223074667493df4b24511d2c7a494662ca298cc7c6bebda1ac"
+    },
+    {
+      "path": "boomba/server/index.mjs",
+      "sha256": "f0c45f98f7f7a68d4c536b584cbd056b58311e776d01f718448bfa95bac53cc9"
+    },
+    {
+      "path": "boomba/server/test/lifecycle.test.mjs",
+      "sha256": "cecd96c0dac19418d407ef5c39b10404c33a2d9c485bbf4ddb84cc7220fccad7"
+    },
+    {
+      "path": "boomba/server/test/lobby.test.mjs",
+      "sha256": "b15c327f54d36962a457a85c068d74506e1423c9983e94abb3f255d2b1bbd8f3"
+    },
+    {
+      "path": "boomba/server/test/rooms.test.mjs",
+      "sha256": "358963d0a5655dc284f1a8834edc01470a59116bd7929ef0926099e5a3014f47"
+    },
+    {
+      "path": "boomba/spec-001b/flows.md",
+      "sha256": "1243da45e43242180bf8d09f6fe535e5f29e841644d483726a608588e21e1e71"
+    },
+    {
+      "path": "boomba/spec-001b/gaps.md",
+      "sha256": "291674def1fa2ec0ff67a9a1ba8ac34e4134d743b504df99a0e788253567ad97"
+    }
+  ],
+  "owners": {
+    "server": {
+      "agent": "worker7",
+      "group": "A",
+      "files": [
+        "boomba/server/index.mjs",
+        "boomba/server/test/lobby.test.mjs"
+      ],
+      "D_before": "d58aff11a164ab410e64139e49bb820ee8ec5e0b08f6f7812d1dc544bd5cd614",
+      "D_after": "d58aff11a164ab410e64139e49bb820ee8ec5e0b08f6f7812d1dc544bd5cd614",
+      "build_sha256": {
+        "boomba/server/index.mjs": "f0c45f98f7f7a68d4c536b584cbd056b58311e776d01f718448bfa95bac53cc9",
+        "boomba/server/test/lobby.test.mjs": "b15c327f54d36962a457a85c068d74506e1423c9983e94abb3f255d2b1bbd8f3"
+      }
+    },
+    "app": {
+      "agent": "worker8",
+      "group": "A",
+      "files": [
+        "boomba/app/CONTRACT.md",
+        "boomba/app/README.md",
+        "boomba/app/start.mjs",
+        "boomba/app/test/assets003.test.mjs"
+      ],
+      "D_before": "a07a8403487e1952e5b47eab1a49f382d61b0ba3e82b6a2414294fd840b1ae15",
+      "D_after": "a07a8403487e1952e5b47eab1a49f382d61b0ba3e82b6a2414294fd840b1ae15",
+      "build_sha256": {
+        "boomba/app/CONTRACT.md": "8ae793c9400b74db5f5025d61c77d1c379b29a6edd6eeac2adb878eb988c4e5b",
+        "boomba/app/README.md": "0d7307878f300f1d7debf93a0bc619a873a3cb5112ea226bee35f2ae4178a0e3",
+        "boomba/app/start.mjs": "ee2d881c3931796ed60beb718eabc1fb9c9071532105895881d739f9b7c60df9",
+        "boomba/app/test/assets003.test.mjs": "157e8eb52a70081a37443aa962665e2eed3a1f4aeb69f2cd0092c608fbd0e45f"
+      }
+    },
+    "runtime": {
+      "agent": "worker9",
+      "group": "B",
+      "files": [
+        "boomba/client/main.mjs",
+        "boomba/client/test/client.test.mjs",
+        "boomba/client/test/runtime003.test.mjs"
+      ],
+      "D_before": "cf1211f64a4a1002537f908ddeeded7ae1c2928c4e19ed83ac592c019596b0c8",
+      "D_after": "1ce29a30943e220c4d7220c3eacec0a5fa8fbbe083c36dd011a13975639ea101",
+      "build_sha256": {
+        "boomba/client/main.mjs": "7d389267c7b3cd219ef54a8fdff16f3ed86be76ddce7a94b7ce03cd87e8ec96f",
+        "boomba/client/test/client.test.mjs": "d6bbb5aa681545010e61f17cb03aa3c7ac211aec0d6644c4394cf4c5888559ef",
+        "boomba/client/test/runtime003.test.mjs": "b25d408410340ab12a2c1ad666f4f0eeed0b6072fb5ed132e17cba290c70b8dd"
+      }
+    },
+    "hud": {
+      "agent": "worker10",
+      "group": "B",
+      "files": [
+        "boomba/client/hud.mjs",
+        "boomba/client/index.html",
+        "boomba/client/style.css",
+        "boomba/client/test/hud.test.mjs"
+      ],
+      "D_before": "03fe6500c9ba51fa752b126b0806548129ff03397ad956446a7fcbf2210165cc",
+      "D_after": "03fe6500c9ba51fa752b126b0806548129ff03397ad956446a7fcbf2210165cc",
+      "build_sha256": {
+        "boomba/client/hud.mjs": "e3ad5b1f5a9c54d2a8b22456aa4766013455baa94a7ef046e387a50b6ae05bb9",
+        "boomba/client/index.html": "fce7ec28ef32ed859fd3c2c2988b57ab5579f6f9c51506f930924ecd37893053",
+        "boomba/client/style.css": "338bf20d91c1e246785d19dbd471a5018dec2dc4ced7acbb8d492c1d5b20a6eb",
+        "boomba/client/test/hud.test.mjs": "8ecaa66f1dd61dcddbe67abebcd1c3f8777b78a5eb8a88d25c2b28c01ec1424d"
+      }
+    },
+    "sync": {
+      "agent": "worker11",
+      "group": "A",
+      "files": [
+        "boomba/client/sync.mjs",
+        "boomba/client/test/sync.test.mjs"
+      ],
+      "D_before": "12abc80e925934b97019428d8c68a974a4f55457087b912e2fbcab7bcee6e2f6",
+      "D_after": "12abc80e925934b97019428d8c68a974a4f55457087b912e2fbcab7bcee6e2f6",
+      "build_sha256": {
+        "boomba/client/sync.mjs": "fc76c8f845efcd051a93820b2f4c9d1a1be4c9b16c3425de5e1ca87c8f20b9fb",
+        "boomba/client/test/sync.test.mjs": "9978c4e8c417241372247ff0250ce8c23996708bbf2b7b510dee7b6c197c2faa"
+      }
+    },
+    "practice": {
+      "agent": "worker12",
+      "group": "B",
+      "files": [
+        "boomba/client/practice.mjs",
+        "boomba/client/test/practice.test.mjs"
+      ],
+      "D_before": "5cad9ef162eb862726b21db1c595f27de1807e4ee176a0bf89e921de445598c0",
+      "D_after": "5cad9ef162eb862726b21db1c595f27de1807e4ee176a0bf89e921de445598c0",
+      "build_sha256": {
+        "boomba/client/practice.mjs": "6f243b3275e87c0383b8d4ee69d2466d403a215ae60cc56cd62d388421ba3a92",
+        "boomba/client/test/practice.test.mjs": "a8f235abff2024f7b12bd8e0075465633e24bf4eac03b65dada2d9264aad55bb"
+      }
+    }
+  },
+  "delta": [
+    {
+      "task": "fix-003-sync-ui",
+      "before": {
+        "M": "12d7bb6fb42c50dbab75d9a89ae24a6a453763592e67046a23c8497bb1b440dd",
+        "D_runtime": "cf1211f64a4a1002537f908ddeeded7ae1c2928c4e19ed83ac592c019596b0c8",
+        "boomba/client/main.mjs": "7d389267c7b3cd219ef54a8fdff16f3ed86be76ddce7a94b7ce03cd87e8ec96f",
+        "boomba/client/test/runtime003.test.mjs": "b25d408410340ab12a2c1ad666f4f0eeed0b6072fb5ed132e17cba290c70b8dd"
+      },
+      "after": {
+        "M": "6b26f307fe9396bbf02d9deb11caa1c68d8ec2169945521ce728a449acfefceb",
+        "D_runtime": "798fec7a5a9005870c537fc9b2d03a84b50671e5d5bbafe3da870e6ae826bb36",
+        "boomba/client/main.mjs": "875775ee2cef93b38d3bfe00b367cba83815eef2cfc7e48782e37bbe5b725a88",
+        "boomba/client/test/runtime003.test.mjs": "31e82c8a58b23a62d053555ec89f9fa53635667597b52bb0b4c4af2d7260da10"
+      },
+      "author_tests": 59
+    },
+    {
+      "task": "fix-003-recovery",
+      "before": {
+        "M": "6b26f307fe9396bbf02d9deb11caa1c68d8ec2169945521ce728a449acfefceb",
+        "D_runtime": "798fec7a5a9005870c537fc9b2d03a84b50671e5d5bbafe3da870e6ae826bb36",
+        "boomba/client/main.mjs": "875775ee2cef93b38d3bfe00b367cba83815eef2cfc7e48782e37bbe5b725a88",
+        "boomba/client/test/runtime003.test.mjs": "31e82c8a58b23a62d053555ec89f9fa53635667597b52bb0b4c4af2d7260da10"
+      },
+      "after": {
+        "M": "2396c284fa34e34ddeaeea925e7680c812656f0a53bb131d69d199fe316a2540",
+        "D_runtime": "55a60c556542ee83e723949dcc154b4c93ec413ca76fb9c818fa737c4de5c0db",
+        "boomba/client/main.mjs": "d3c13fa0adf8b06cc247507eb8ac31e7904eb13c4ed95d674b13b1a904fdc891",
+        "boomba/client/test/runtime003.test.mjs": "abc45c52c8bdf11405413f0aadc577af0c3a32ea0ff9f8ae946cddd6b3ea23dd"
+      },
+      "author_tests": 64
+    },
+    {
+      "task": "fix-003-controls",
+      "before": {
+        "M": "2396c284fa34e34ddeaeea925e7680c812656f0a53bb131d69d199fe316a2540",
+        "D_runtime": "55a60c556542ee83e723949dcc154b4c93ec413ca76fb9c818fa737c4de5c0db",
+        "boomba/client/main.mjs": "d3c13fa0adf8b06cc247507eb8ac31e7904eb13c4ed95d674b13b1a904fdc891",
+        "boomba/client/test/runtime003.test.mjs": "abc45c52c8bdf11405413f0aadc577af0c3a32ea0ff9f8ae946cddd6b3ea23dd"
+      },
+      "after": {
+        "M": "70bcc7952bf3f3d035b24d7ad407b8f71959ed2e270cc6de0a119ea3a6eb734f",
+        "D_runtime": "1ce29a30943e220c4d7220c3eacec0a5fa8fbbe083c36dd011a13975639ea101",
+        "boomba/client/main.mjs": "f77dd5fecc6bfc0b9dc26f34f7336706d2ba4c8064f30fe8b142ce9e311ffc85",
+        "boomba/client/test/runtime003.test.mjs": "f1ff8dd2c99920d28d581f7a80304b5887649ed087c0a783ae68880290b74660"
+      },
+      "author_tests": 71
+    }
+  ],
+  "prior_gates": {
+    "count": 59,
+    "sha256": "091af3113f404857c1853126f9c57ee961a4ee1b334149cbb75dc0d9cc3b4ece",
+    "command": "59 file; find boomba/gates -type f ! -path 'boomba/gates/003/*' -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum"
+  },
+  "plans": [
+    {
+      "path": "boomba/gates/003/manifest-pr-plan.json",
+      "sha256": "24124dc501ff5caeb9e54a39e0b0cc73426bb4aae16049ff4491b78618ac9637"
+    },
+    {
+      "path": "boomba/gates/003/pr-merge-plan.json",
+      "sha256": "c3ed2689ef5e0168676c34d50cb8ff69ee746ce42e17dc4818455ce8dd2ad57e"
+    },
+    {
+      "path": "boomba/gates/003/qa-fix-pr-plan.json",
+      "sha256": "c03a97fcdc4ba5dd2a611cce5ce50e980bc5f043ced6c4d9e0c614dc6ae1e412"
+    },
+    {
+      "path": "boomba/gates/003/qa-pr-plan-v2.json",
+      "sha256": "5c26a8f5e5e565e4e0c67b1cd29d7f4d021e9f52fc1342784576927e76fdca6e"
+    },
+    {
+      "path": "boomba/gates/003/repair-plan.json",
+      "sha256": "f60a5f19c5406f2aae11a887de5b039e7278f9f3e2c60258b7f232035fcb49d2"
+    },
+    {
+      "path": "boomba/gates/003/repair-r2-plan.json",
+      "sha256": "ba0409dd8d8b2e25df3a84828fcf901ccea09c4aa5b3a08497b1517dc60f84fc"
+    },
+    {
+      "path": "boomba/gates/003/resume-plan.json",
+      "sha256": "3a08f0128f40aebd37f09ad635f8f31ef00788dc99210bdfac7371111fe0df8c"
+    }
+  ],
+  "reports": [
+    {
+      "path": "boomba/gates/003/build/app.md",
+      "sha256": "532270b437ade4b267b06a16177d7b6abf4c4f2a87eb0c6664dc739f9eff15a4",
+      "task": "app-003",
+      "worker": "worker8",
+      "verdict": "READY",
+      "digest": "a07a8403487e1952e5b47eab1a49f382d61b0ba3e82b6a2414294fd840b1ae15"
+    },
+    {
+      "path": "boomba/gates/003/build/hud.md",
+      "sha256": "b04c80daf8680e03e1af1fb1e2d27abcd480725b9ff68b6928b0cfff8ea078c2",
+      "task": "hud-003",
+      "worker": "worker10",
+      "verdict": "READY",
+      "digest": "03fe6500c9ba51fa752b126b0806548129ff03397ad956446a7fcbf2210165cc"
+    },
+    {
+      "path": "boomba/gates/003/build/practice.md",
+      "sha256": "bf09d9892bcf16e055d5d5914331268b855dd65869a3cfbae00084ba53a642b8",
+      "task": "practice-003",
+      "worker": "worker12",
+      "verdict": "READY",
+      "digest": "5cad9ef162eb862726b21db1c595f27de1807e4ee176a0bf89e921de445598c0"
+    },
+    {
+      "path": "boomba/gates/003/build/runtime.md",
+      "sha256": "3c96f98a303666eea69d6a74d1c4d02bfc3fdd5deee7616c92487b39f6b06161",
+      "task": "runtime-003",
+      "worker": "worker9",
+      "verdict": "READY",
+      "digest": "cf1211f64a4a1002537f908ddeeded7ae1c2928c4e19ed83ac592c019596b0c8"
+    },
+    {
+      "path": "boomba/gates/003/build/server.md",
+      "sha256": "2e22ded8b498cbd220fa5ceab726353f2d07869bcabb613e25de9c48a94e2e60",
+      "task": "server-003",
+      "worker": "worker7",
+      "verdict": "READY",
+      "digest": "d58aff11a164ab410e64139e49bb820ee8ec5e0b08f6f7812d1dc544bd5cd614"
+    },
+    {
+      "path": "boomba/gates/003/build/sync.md",
+      "sha256": "934eed28ef62323e6be0a1c46492540e4e8462651e335505ade1dbc1a23ff902",
+      "task": "sync-003",
+      "worker": "worker11",
+      "verdict": "READY",
+      "digest": "12abc80e925934b97019428d8c68a974a4f55457087b912e2fbcab7bcee6e2f6"
+    },
+    {
+      "path": "boomba/gates/003/fix/controls.md",
+      "sha256": "a4b10f584e9f89bc3b949dff530fc84903858ea15c25d54175bbb73940290889",
+      "task": "fix-003-controls",
+      "worker": "worker9",
+      "verdict": "FIXED",
+      "digest": "70bcc7952bf3f3d035b24d7ad407b8f71959ed2e270cc6de0a119ea3a6eb734f"
+    },
+    {
+      "path": "boomba/gates/003/fix/recovery.md",
+      "sha256": "0dcccc448cb8d0d7be6d781b3b5cd13e82e3a0864010fefc62d6aab02fc9a00d",
+      "task": "fix-003-recovery",
+      "worker": "worker9",
+      "verdict": "FIXED",
+      "digest": "2396c284fa34e34ddeaeea925e7680c812656f0a53bb131d69d199fe316a2540"
+    },
+    {
+      "path": "boomba/gates/003/fix/sync-ui.md",
+      "sha256": "e5ddbf3f9211c1c1c2fbaaea1871f3e0a090c0d8bdb92dd57d06260185c31618",
+      "task": "fix-003-sync-ui",
+      "worker": "worker9",
+      "verdict": "FIXED",
+      "digest": "6b26f307fe9396bbf02d9deb11caa1c68d8ec2169945521ce728a449acfefceb"
+    },
+    {
+      "path": "boomba/gates/003/r1/a-qa.md",
+      "sha256": "6d1a18ca447b49a42004e9be7a74d9a1b6f7e2b9961334bfbc305ed04cefa5e5",
+      "task": "qa-a-003",
+      "worker": "worker12",
+      "verdict": "BLOCKED",
+      "digest": "12d7bb6fb42c50dbab75d9a89ae24a6a453763592e67046a23c8497bb1b440dd"
+    },
+    {
+      "path": "boomba/gates/003/r1/a-review.md",
+      "sha256": "e327ffdb9d6159b97fbc16fa6f9bc37aca92a5ff5285d30bc20129e2226a5255",
+      "task": "review-a-003",
+      "worker": "worker10",
+      "verdict": "BLOCKED",
+      "digest": "12d7bb6fb42c50dbab75d9a89ae24a6a453763592e67046a23c8497bb1b440dd"
+    },
+    {
+      "path": "boomba/gates/003/r1/b-qa.md",
+      "sha256": "56b68ea46ea1c4f3344f84d342961066bdc1bb351d7a5a41c75f264170add6e2",
+      "task": "qa-b-003",
+      "worker": "worker8",
+      "verdict": "FINDINGS",
+      "digest": "12d7bb6fb42c50dbab75d9a89ae24a6a453763592e67046a23c8497bb1b440dd"
+    },
+    {
+      "path": "boomba/gates/003/r1/b-review.md",
+      "sha256": "8d35597fc6ba64ff8576f0d2139d4f72c00c98c6b099e052576386d79217af35",
+      "task": "review-b-003",
+      "worker": "worker7",
+      "verdict": "FINDINGS",
+      "digest": "12d7bb6fb42c50dbab75d9a89ae24a6a453763592e67046a23c8497bb1b440dd"
+    },
+    {
+      "path": "boomba/gates/003/r2/a-qa.md",
+      "sha256": "57d8f88350a2e40c9b369626653f4cf85511fdbe92ebd3d604a08f8061a791da",
+      "task": "qa-a-003-r2",
+      "worker": "worker12",
+      "verdict": "PASS",
+      "digest": "70bcc7952bf3f3d035b24d7ad407b8f71959ed2e270cc6de0a119ea3a6eb734f"
+    },
+    {
+      "path": "boomba/gates/003/r2/a-review.md",
+      "sha256": "9176117ba87ef819d7912e81d94daed39d931aed71aa026debe0af043c446261",
+      "task": "review-a-003-r2",
+      "worker": "worker10",
+      "verdict": "PASS",
+      "digest": "70bcc7952bf3f3d035b24d7ad407b8f71959ed2e270cc6de0a119ea3a6eb734f"
+    },
+    {
+      "path": "boomba/gates/003/r2/b-qa.md",
+      "sha256": "9ef739d71b41d9d7637c912f09b24fe454b835fa960deeb6d159914facb8905b",
+      "task": "003-qa-b-v2",
+      "worker": "worker8",
+      "verdict": "PASS",
+      "digest": "70bcc7952bf3f3d035b24d7ad407b8f71959ed2e270cc6de0a119ea3a6eb734f"
+    },
+    {
+      "path": "boomba/gates/003/r2/b-review.md",
+      "sha256": "30b71568539bb62133e960ff03c87a607566a4e40b2a75919eac6b2e21aef673",
+      "task": "review-b-003-r2",
+      "worker": "worker7",
+      "verdict": "PASS",
+      "digest": "70bcc7952bf3f3d035b24d7ad407b8f71959ed2e270cc6de0a119ea3a6eb734f"
+    },
+    {
+      "path": "boomba/gates/003/r2/recheck.md",
+      "sha256": "9ef768b5265f6a7809725ff0f47bfdcaf3eb3f6ffad52b8679fb72406efa0b6e",
+      "task": "003-runtime-recheck-v2",
+      "worker": "worker12",
+      "verdict": "PASS",
+      "digest": "70bcc7952bf3f3d035b24d7ad407b8f71959ed2e270cc6de0a119ea3a6eb734f"
+    }
+  ],
+  "review_b": {
+    "before": {
+      "path": "boomba/gates/003/r2/b-review.md",
+      "sha256": "57f467bdcf170c2497ede3b24600649b4e8da1e114e7059d4d2a82e7bdae6b2a",
+      "status": "BLOCKED",
+      "missing": "P3 B02 qua mount/runtime, không phải finding sản phẩm"
+    },
+    "restore": "BLOCKED + space + M2 + LF và byte dòng 2–38 gồm LF; 7214 byte",
+    "after": {
+      "task": "003-b02-mount",
+      "worker": "worker7",
+      "verdict": "PASS",
+      "sha256": "30b71568539bb62133e960ff03c87a607566a4e40b2a75919eac6b2e21aef673"
+    },
+    "gate_count": 1
+  },
+  "evidence": {
+    "003-R1-A-REVIEW-01": {
+      "owner": "worker10",
+      "source": "r1/a-review.md:5–10 → r2/a-review.md:3–16,64",
+      "result": "PASS: 17 SHA, 6 D tĩnh, race/start tick 0, rollback, leave/TTL, JSON parity, duplicate/stale/resync, GET."
+    },
+    "A-QA-003-01": {
+      "owner": "worker12",
+      "source": "r1/a-qa.md:104 → r2/a-qa.md:3–57",
+      "result": "PASS: R17 chỉ chỉnh lịch stdin -LLL → -LL, idle t11, t25 khớp cả hai lượt."
+    },
+    "B-REVIEW-003-01": {
+      "product_owner": "worker9",
+      "alias_of": null,
+      "source": "r1/b-review.md:7–18,27–30; r1/b-qa.md:3–27; fix/controls.md:7–12",
+      "review": "r2/b-review.md:9 | B-REVIEW-003-01 | `runtime003.test.mjs:631–642,660–678`; P2 Enter mặc định mô phỏng | Repeat bị prevent; giữ menu, không POST create/join thêm; lần Enter mới được xử lý. Không phải native browser. | Đạt phép đo DOM |",
+      "qa": "r2/b-qa.md:230,241 Nhanh, giữ bom ACK lượt cũ; calls 6/3, repeat 410 ms +0/+0, Enter mới +1/+1 200/200.",
+      "result": "PASS"
+    },
+    "B-REVIEW-003-02": {
+      "product_owner": "worker9",
+      "alias_of": null,
+      "source": "r1/b-review.md:7–18,27–30; r1/b-qa.md:3–27; fix/sync-ui.md:7–12",
+      "review": "r2/b-review.md:10 | B-REVIEW-003-02 | `runtime003.test.mjs:335–441`; P2 | 49 tick lùi mỗi 100 ms giữ tick 12; poll mốc 5000 ms bị abort, retry hiện, KeyD và poll trả tick 13 muộn không tạo input/paint; waiting hợp lệ >5 s không timeout. | Đạt |",
+      "qa": "r2/b-qa.md:232,241 Tick 12 +1, 49 × tick 9; 4999 ms còn chơi, 5000 khóa, phím 6000 và poll muộn 8000 +0. Retry +1 state cùng ghế, repeat +0, mới +1. Delta input 2/0, seq [1,2] đều ACK.",
+      "result": "PASS"
+    },
+    "B-REVIEW-003-03": {
+      "product_owner": "worker9",
+      "alias_of": null,
+      "source": "r1/b-review.md:7–18,27–30; r1/b-qa.md:3–27; fix/sync-ui.md:7–12",
+      "review": "r2/b-review.md:11 | B-REVIEW-003-03 | `runtime003.test.mjs:443–481`; P2 | Ẩn tab xóa/ẩn sân, identity, clock, roster, HUD; poll cũ và tick lùi không hiện lại; chỉ snapshot hợp lệ mới xác nhận lại trước input. | Đạt |",
+      "qa": "r2/b-qa.md:233,241 Ẩn tick 10, khóa khi đồng bộ lại; repeat + tick 11 delta input 0/0 từ calls 6/3, loại bom trước.",
+      "result": "PASS"
+    },
+    "B-REVIEW-003-04": {
+      "product_owner": "worker9",
+      "alias_of": null,
+      "source": "r1/b-review.md:7–18,27–30; r1/b-qa.md:3–27; fix/recovery.md:7–12",
+      "review": "r2/b-review.md:12 | B-REVIEW-003-04 | `runtime003.test.mjs:483–553`; P2 | Nhanh và lobby: 409 giữ nguyên draft/focus, không lộ nội dung lỗi; bỏ create báo chưa xác nhận phía server, phản hồi muộn không state/leave và không ghi đè lượt mới. | Đạt |",
+      "qa": "r2/b-qa.md:234 Mỗi chế độ 1 join 409 giữ draft/focus, 2 create hủy; phản hồi muộn không ghi đè, state/leave 0/0.",
+      "result": "PASS"
+    },
+    "B-REVIEW-003-05": {
+      "product_owner": "worker9",
+      "alias_of": null,
+      "source": "r1/b-review.md:7–18,27–30; r1/b-qa.md:3–27; fix/recovery.md:7–12",
+      "review": "r2/b-review.md:13 | B-REVIEW-003-05 | `runtime003.test.mjs:555–600`; P2 | `loadCore` reject khi replay giữ frame/HUD/clock và kết quả chưa xác định; lỗi hiện rõ; vẫn replay hoặc menu được, không nhận input. | Đạt |",
+      "qa": "r2/b-qa.md:235 Load 2 reject giữ khung và focus replay, 0 interval; load 3 phục hồi tick 0, repeat idle/idle, 0 POST.",
+      "result": "PASS"
+    },
+    "B-REVIEW-003-06": {
+      "product_owner": "worker9",
+      "alias_of": null,
+      "source": "r1/b-review.md:7–18,27–30; r1/b-qa.md:3–27; fix/controls.md:7–12",
+      "review": "r2/b-review.md:14 | B-REVIEW-003-06 | `runtime003.test.mjs:710–790`; P2 announce | Hai cấu hình chủ 0/chủ 1: thông báo ghế vào, ready và hủy đúng một lần ở hai tab; poll trùng không lặp thông báo có nghĩa; giữ focus. P2 riêng xác nhận occupancy hai phía một lần, duplicate 0. | Đạt phép đo DOM |",
+      "qa": "r2/b-qa.md:236 Chủ/khách 0/1 và 1/0: occupancy +1/+1, mỗi bật/hủy +1/+1, mỗi phòng 20 poll trùng 0 ghi, giữ focus.",
+      "result": "PASS"
+    },
+    "B-QA-003-1": {
+      "product_owner": "worker9",
+      "alias_of": "B-REVIEW-003-06",
+      "source": "r1/b-review.md:7–18,27–30; r1/b-qa.md:3–27; fix/controls.md:7–12",
+      "review": "r2/b-review.md:15 | B-QA-003-1 | `runtime003.test.mjs:710–790`; P2 announce | Cả hai chiều ready/hủy: một thông báo cho mỗi đổi ở mỗi tab, không ghi trước ACK, không lặp khi poll trùng; focus ready/back được giữ. | Đạt phép đo DOM |",
+      "qa": "r2/b-qa.md:237 P1 peer +1 status; P2 hai cấu hình chặn repeat khi đợi ACK, aria-pressed đúng sau ACK, focus ready/back.",
+      "result": "PASS"
+    },
+    "B-QA-003-2": {
+      "product_owner": "worker9",
+      "alias_of": "B-REVIEW-003-01",
+      "source": "r1/b-review.md:7–18,27–30; r1/b-qa.md:3–27; fix/controls.md:7–12",
+      "review": "r2/b-review.md:16 | B-QA-003-2 | `runtime003.test.mjs:644–708`; P2 Enter | Enter qua back lobby, repeat 410/820 ms không tạo/join/khởi động; click/Enter mới, Tab, Enter trận và luyện tiếp tục hoạt động. | Đạt phép đo DOM |",
+      "qa": "r2/b-qa.md:231 P1 back 410+240 ms +0 create; P2 lobby calls 20/19, repeat 410 ms +0/+0, mới +1/+1 200/200; leave 409 không tính ACK.",
+      "result": "PASS"
+    },
+    "P3": {
+      "owner": "worker7",
+      "source": "r2/b-review.md:18,26,40–58,65–146,154; boomba/spec-001b/flows.md:164",
+      "result": "PASS review: T18 ghế 0 waiting/locked, S08 unknown khóa input K03 off; B02 mount thật create/step, DOM/timer/transport giả, exit 0.",
+      "B02": "I1–4 qua phím + poll, abort I4 5000 ms khóa; retry chỉ state cùng ghế, tick 4 lùi không mở, S54 hợp lệ, phím mới S56 → I5. Giữ I5, A4 ok:true thực resolve sau abort, JSON 1 lần + flush, 57 lần vẽ/tick 56/HUD/chờ không đổi, I4 chỉ 1. Phím + S57 vẫn 0 I6. A5 chỉ đổi hint, S58 không gửi; phím mới + S59 đúng 1 I6, S60 tổng 6."
+    }
+  },
+  "commands": {
+    "local": "manifest-pr-plan.json:baseline.frozen_command; python3 -B -m json.tool boomba/gates/003/manifest.json >/dev/null; python3 -B - (stdin, kiểm path/SHA, owner, lịch sử và liên kết)",
+    "reported": "timeout 60s node --test và probe theo r2/a-review.md:7, r2/a-qa.md:7–57, r2/b-review.md:22–26,46–58, r2/b-qa.md:9–10,222–224,241–270, r2/recheck.md:78",
+    "M": "set -eo pipefail; find boomba -type f ! -path 'boomba/gates/*' -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum",
+    "I_command": "set -eo pipefail; find boomba -type f ! -path 'boomba/gates/*' ! -path boomba/client/main.mjs ! -path boomba/client/test/runtime003.test.mjs -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum",
+    "H_command": "set -eo pipefail; sha256sum boomba/gates/003/build/*.md boomba/gates/003/r1/*.md | sha256sum",
+    "D": "Với từng danh sách files đã xếp thứ tự byte trong owners: chạy sha256sum với từng đường dẫn tĩnh, đối chiếu từng SHA sau, rồi băm đúng stdout gồm cả tên và LF. Ví dụ: set -eo pipefail; sha256sum boomba/client/main.mjs boomba/client/test/client.test.mjs boomba/client/test/runtime003.test.mjs | sha256sum. Không dùng hàm shell nhận biến đường dẫn."
+  },
+  "results": {
+    "local": [
+      "set -eo pipefail; sha256sum theo snapshot và prior_gates; python3 -B stdin: SHA-256 byte, digest trên SHA + hai space + path + LF, sort byte",
+      "61 sản phẩm, 59 gate cũ, 27 G; frozen 144. 6 READY, app 4/4, build 17/17, D 6/6 trước và sau. 3 FIXED (15 SHA + 5 D giữ nguyên), 4/4 PASS + recheck PASS cùng M2; không lỗi mở.",
+      "Lịch sử M0 r1: A 2 BLOCKED, B 2 FINDINGS. Dựng BLOCKED M2 + LF và byte 2–38 review B, 2–210 QA-B, 2–60 recheck khớp resume và qa-pr-plan-v2.json:26–30,36,59. SHA v2 tại r2/b-qa.md:216 và r2/recheck.md:66; SHA QA-B mới tại r2/recheck.md:68. Không tính lại verdict cũ."
+    ],
+    "reported_node": "v24.22.1; timeout 60s; các suite đã chạy exit 0, fail/skip/todo/cancel 0/0/0/0. Không cộng các suite. Lệnh và số đo từ biên bản, không chạy lại.",
+    "A10": "r2/a-review.md:7–13: 44/44, probe 1/1 exit 0, 204 POST, 11 GET + 4 ngoài danh sách",
+    "A12": "r2/a-qa.md:7–57: 59+45+2+20+16+2 = 144/144; 2 probe exit 0, HTTP 2 Agent 10/10 chủ 5/5, 1422 cặp tiến + 10 t0 + 10 tại 99 ms, 0 lệch, rời chờ riêng; GET 11/11 byte/MIME/UTF-8, 9 tĩnh + 1 động, 4/4 404",
+    "B7": "r2/b-review.md:22–26,40–58: 71/71 (55+16), P1 8 POST, P2 DOM + announce, P3 xem evidence",
+    "B8": "r2/b-qa.md:212–237,241–270: v2 exit 0 cả ba; 108/108, P1 done=6 checks=525 bad=[]; CRB-1 join trễ → 1 leave ACK 200, 0 state, peer closed/null. P2 9 tab, 1388 check, 166 POST, busy 0; delta theo lượt từng tab trong evidence.",
+    "runtime12": "r2/recheck.md:62–82: v2 exit 0, 38/38 = 14 client (3 CRB-1) + 8 runtime + 16 regression; chỉ runtime9."
+  },
+  "sources": [
+    "Báo cáo và plan theo path + SHA; locator tương đối boomba/gates/003/",
+    "boomba/app/CONTRACT.md:7–76; boomba/spec-001b/flows.md:41–59,84–170",
+    "Dẫn gián tiếp r1/a-qa.md:39–53, r1/b-qa.md:43–47, build/runtime.md:33–54 → feature-evidence-matrix.md:20–35, gameplay-events-r4.md:7–48. Không đếm lặp cùng clip/report."
+  ],
+  "limits": "Tổng hợp cục bộ, không ký sync hoặc đo lại. HTTP loopback không đại diện mạng thực; DOM mô phỏng, chưa đo browser/AT thật. Ngày đăng không xác nhận phiên bản; luật lịch sử và quyền media UNKNOWN. K03 tắt. Không Git, mạng hoặc phát hành trong task này.",
+  "missing": [],
+  "next": "Muse đối chiếu acceptance, SHA hai đầu ra, phạm vi và plan không đổi trước khi giao worker12 kiểm độc lập theo manifest-pr-plan.json."
+}

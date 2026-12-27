@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giao điểm · Đấu tay đôi trên lưới</title>
+  <link rel="stylesheet" href="/client/style.css">
+  <script type="module" src="/client/main.mjs"></script>
+</head>
+<body>
+  <header>
+    <h1>Giao điểm</h1>
+    <span>1 đấu 1 · Trên máy này</span>
+  </header>
+  <main>
+    <section class="stage" aria-label="Khu vực chơi">
+      <div id="menu">
+        <div class="mark" aria-hidden="true"><i></i><i></i></div>
+        <h2>Chọn cách chơi</h2>
+        <button id="local" type="button" class="primary">Chơi chung bàn phím</button>
+        <h3>Hoặc mở hai tab cùng địa chỉ</h3>
+        <p>Tạo phòng ở tab đầu. Ở tab kia, nhập mã rồi chọn đúng loại phòng.</p>
+        <form id="join" autocomplete="off">
+          <label for="code">Mã phòng · dùng chung cho cả hai loại</label>
+          <input id="code" aria-describedby="codeHelp" maxlength="32" spellcheck="false" autocomplete="off" autocapitalize="none">
+          <p id="codeHelp">Nhấn Enter trong ô mã để vào phòng nhanh.</p>
+          <fieldset>
+            <legend>Phòng nhanh</legend>
+            <p>Tự xếp ghế, bắt đầu ngay khi đủ hai người.</p>
+            <div class="row">
+              <button id="create" type="button">Tạo phòng nhanh</button>
+              <button type="submit">Vào phòng nhanh</button>
+            </div>
+          </fieldset>
+        </form>
+        <fieldset>
+          <legend>Phòng chọn ghế</legend>
+          <p id="seatHelp">Hai tab chọn hai ghế khác nhau trước khi tạo hoặc vào phòng. Cả hai bấm <strong>Sẵn sàng</strong> để bắt đầu. Có thể hủy khi còn chờ.</p>
+          <label for="seat">Ghế của bạn</label>
+          <select id="seat" aria-describedby="seatHelp">
+            <option value="0">Ghế 0 · Tròn</option>
+            <option value="1">Ghế 1 · Vuông</option>
+          </select>
+          <div class="row">
+            <button id="hostLobby" type="button">Tạo phòng chọn ghế</button>
+            <button id="joinLobby" type="button">Vào phòng chọn ghế</button>
+          </div>
+        </fieldset>
+        <div id="practice"></div>
+      </div>
+      <div id="match" hidden>
+        <div class="row">
+          <strong id="identity"></strong>
+          <span id="clock"></span>
+        </div>
+        <h2 id="status" role="status" tabindex="-1"></h2>
+        <p id="hint"></p>
+        <p id="roster"></p>
+        <p id="hud"></p>
+        <canvas id="arena" width="832" height="576" hidden tabindex="0" aria-label="Sân đấu của ghế 0 và ghế 1" aria-describedby="keys hint">Cần trình duyệt hỗ trợ Canvas 2D.</canvas>
+        <div class="row actions">
+          <button id="back" type="button">Về menu</button>
+          <button id="ready" type="button" class="primary" hidden>Sẵn sàng</button>
+          <button id="retry" type="button" hidden>Kiểm tra lại phòng</button>
+          <button id="replay" type="button" class="primary" hidden>Chơi lại</button>
+        </div>
+      </div>
+      <p id="error" role="alert"></p>
+      <noscript>Hãy bật JavaScript để chơi.</noscript>
+    </section>
+    <aside>
+      <h2>Điều khiển</h2>
+      <p id="keys">Bấm vào sân hoặc dùng Tab để chọn sân. Mỗi bước cần một lần nhấn mới. Mỗi tab chỉ điều khiển ghế của mình.</p>
+      <h3>Ghế 0 · Tròn</h3>
+      <p><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> Di chuyển</p>
+      <p><kbd>Space</kbd> Đặt bom</p>
+      <h3>Ghế 1 · Vuông</h3>
+      <p><kbd>↑</kbd> <kbd>←</kbd> <kbd>↓</kbd> <kbd>→</kbd> Di chuyển</p>
+      <p><kbd>Enter</kbd> Đặt bom</p>
+      <h2>Luật sân</h2>
+      <p>Đặt bom rồi tránh tia nổ ngang và dọc, kể cả tia của bạn.</p>
+      <p>Phá khối gạch sọc. Nhặt <b>◆</b> để tăng tầm nổ.</p>
+      <h2>Thoát và chơi lại</h2>
+      <p>Chơi chung bàn phím: chọn <strong>Chơi lại</strong> khi kết thúc hoặc về menu để thoát.</p>
+      <p>Rời phòng sẽ đóng phòng cho cả hai. Để chơi tiếp, về menu, tạo phòng mới và dùng mã mới ở tab kia.</p>
+    </aside>
+  </main>
+</body>
+</html>
