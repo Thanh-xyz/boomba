@@ -1,0 +1,71 @@
+{
+  "id": "003-manifest-pr",
+  "dispatch": {
+    "operator": "Muse",
+    "workdir": "/home/hatch/workspace/projects/boombaonline",
+    "model": "gpt-6.3-astra",
+    "max_parallel": 1,
+    "retries": 0,
+    "preflight": "Felica cho phép tạo PR và merge main sau review/QA đạt. Muse kiểm workdir, branch/HEAD, baseline và băm plan này tại chỗ; giữ nguyên giữa các phiên. Trước mỗi task kiểm ID worker rảnh, phiên trước đã kết thúc và có bàn giao hoặc lý do dừng. Mở phiên mới qua supervisor run-agent với nguyên prompt và timeout của task, không chèn digest.",
+    "sequence": "Chạy từng task theo depends_on, không tự chuyển bước theo completed. Chỉ mở worker12 khi worker11 bàn giao READY, Muse đối chiếu đủ acceptance, SHA hai đầu ra, phạm vi và plan không đổi. BLOCKED, thiếu bằng chứng, drift, lỗi quyền, approval card, timeout hoặc bất định: dừng báo Muse mốc cuối, không retry."
+  },
+  "baseline": {
+    "branch": "feat/playable-prototype-foundation",
+    "head": "acc09ceeb896ff4fd2ebf9b1229ac809bff662a0",
+    "remote": "origin",
+    "base": "main",
+    "M2": "70bcc7952bf3f3d035b24d7ad407b8f71959ed2e270cc6de0a119ea3a6eb734f",
+    "I": "df5f8820f00d859eb07570f640cb6961e4d79c2ad2bde8100a5b236974bcab35",
+    "H": "01c64941e4262523581a15de26bf3450bbc528522917a50fa3292dc764741ffe",
+    "prior_gates_sha256": "091af3113f404857c1853126f9c57ee961a4ee1b334149cbb75dc0d9cc3b4ece",
+    "checkpoint_files": 147,
+    "inventory": "61 sản phẩm + 59 gate trước 003 + 27 trong G (7 plan kể cả plan này, 18 biên bản, manifest.json, local.md). Chỉ file thường, không liên kết hay file lạ.",
+    "frozen_files": 144,
+    "frozen_sha256": "6755edf2f36d635a81190a9a588f85273458d49c222bd238581791d99eef47fb",
+    "frozen_command": "set -eo pipefail; find boomba -type f ! -path boomba/gates/003/manifest-pr-plan.json ! -path boomba/gates/003/manifest.json ! -path boomba/gates/003/local.md -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum",
+    "before_worker11": {
+      "boomba/gates/003/manifest.json": "51122addd6aed38c4c8ce1b8508c5bea35c1a618b5acb49ff9a2cef6e50debf8",
+      "boomba/gates/003/local.md": "b0e8e081cb36489fd3cd03f3efc0d1276dbbdd4052e496d8f6b9f1b8187dffa3"
+    }
+  },
+  "common": {
+    "authority": "G = boomba/gates/003. Chỉ plan này điều phối. Các plan trước là dữ liệu đối chiếu, không chạy lại task hoặc áp inventory cũ. Tự tính SHA-256 từ gốc repo, không yêu cầu SHA trong prompt. Băm riêng plan này, không tự ghi digest vào plan.",
+    "checks": "Trước và sau mỗi task kiểm inventory, frozen_command, SHA plan và mọi file ngoài writes không đổi. Đối chiếu M2/I/H theo snapshot G/repair-r2-plan.json (M hiện tại là M2), 59 gate theo manifest.prior_gates với baseline. Kiểm dòng 1 PASS cùng M2 của r2 A review10/QA12, B review7/QA8 và recheck runtime12. Kiểm lịch sử review B, QA-B và recheck theo G/qa-pr-plan-v2.json:36,59, gồm SHA v2 và liên kết QA-B → recheck. Dòng BLOCKED cũ không thay verdict hiện hành.",
+    "limits": "Không Web Search, cài gói, đọc/in env, bí mật hay mã phòng, gọi worker, sửa sản phẩm/biên bản/plan, đo lại hoặc tự ký review/QA, phát hành hay deploy. Chỉ worker12 được Git và mạng GitHub đúng repo Boomba. Không đủ điều kiện thì BLOCKED, không hạ chuẩn hoặc bỏ qua bước.",
+    "handoff": "Báo ngắn khi bắt đầu, xong mốc, bị chặn. Bàn giao kết quả, file và SHA thực, lệnh/exit, số đo, nguồn file:dòng, rủi ro, bước tiếp. Nếu dừng nêu rõ lý do, ID/owner, mốc đã làm và trạng thái Git/PR nếu có; không rollback tự động."
+  },
+  "tasks": [
+    {
+      "id": "003-manifest-ready",
+      "agent": "worker11",
+      "workdir": "/home/hatch/workspace/projects/boombaonline",
+      "depends_on": [],
+      "idle_timeout": 600,
+      "hard_timeout": 1200,
+      "writes": ["boomba/gates/003/manifest.json", "boomba/gates/003/local.md"],
+      "prompt": "Đọc boomba/gates/003/manifest-pr-plan.json: dispatch, baseline, common và toàn bộ task 003-manifest-ready. Kiểm before_worker11 trước ghi. Sửa bộ kiểm owner trong stdin/RAM theo owner_check, không sửa build/app.md hay tạo script. Đối chiếu chứng cứ rồi chỉ patch hai file writes theo schema hiện có. Hoàn tất READY, missing=[] chỉ khi đạt acceptance và verification. Không Git, không mạng, không ký sync.",
+      "owner_check": "Dùng owners G/repair-r2-plan.json:31–38 làm danh sách chuẩn. Đọc bảng SHA build theo từng owner: giữ đường dẫn đầy đủ; với đường dẫn tương đối ghép đúng một lần tiền tố thư mục chung ở tiêu đề cùng bảng. G/build/app.md:11–16 dùng boomba/app/ + start.mjs, CONTRACT.md, README.md, test/assets003.test.mjs và cột SHA sau. Giữ test/, không tìm theo basename hoặc dò hash rời. Từ chối đường dẫn thoát phạm vi, trùng, thiếu, thừa, mơ hồ hoặc sai cặp path/SHA. Kiểm 4/4 app, 17/17 build, 6 D gốc và 6 D hiện tại; chỉ 2 file runtime thay qua 3 FIXED, dựng lại từng đầu nối M/D.",
+      "acceptance": "Đối chiếu 61 path/SHA, 59 gate cũ, 6 READY, r1 lịch sử, 3 FIXED, 4 PASS + recheck PASS. Đủ 2 ID A, 6 B và 2 alias, P3/B02, suite A/B, 10/10, 1422, GET, QA-B G/r2/b-qa.md:212+ (108/108, P1 done=6 bad=[], CRB-1, P2 1388 check busy 0 và delta từng lượt), recheck G/r2/recheck.md:62+ (38/38). Không lỗi mở. Cập nhật task/version, evidence, commands, results, missing, next và giới hạn; phân biệt lịch sử, DOM mô phỏng/loopback, chưa browser/AT thật. Manifest liệt kê đúng 7 plan + 18 biên bản theo path/SHA, không liệt kê chính nó hoặc local.md. manifest.status=READY, missing=[], local.md dòng 1 READY, SHA manifest cuối, bảng gate và cách kiểm owner tái hiện được.",
+      "verification": "python3 -B -m json.tool boomba/gates/003/manifest.json >/dev/null; sau đó python3 -B - kiểm độc lập từ đĩa danh sách, SHA, owner, verdict, liên kết manifest → local, common.checks và chỉ hai file đổi. Báo exit và SHA cuối cả hai. Nếu thiếu chứng cứ, không trả READY."
+    },
+    {
+      "id": "003-checkpoint-pr-merge",
+      "agent": "worker12",
+      "workdir": "/home/hatch/workspace/projects/boombaonline",
+      "depends_on": ["003-manifest-ready"],
+      "idle_timeout": 600,
+      "hard_timeout": 1200,
+      "writes": [],
+      "git_scope": {
+        "checkpoint": "boomba/",
+        "push": "origin/feat/playable-prototype-foundation",
+        "merge": "PR → origin/main"
+      },
+      "prompt": "Đọc boomba/gates/003/manifest-pr-plan.json: dispatch, baseline, common và cả hai task. Chỉ thực hiện 003-checkpoint-pr-merge. Tự kiểm độc lập kết quả worker11 trên đĩa theo acceptance và verification task trước, không dùng before_worker11 cho đầu ra READY. Chỉ sau đủ READY, missing=[], 5 PASS cùng M2 và không drift mới checkpoint, push branch, tạo PR vào main, merge và xác minh theo các bước dưới đây. Không sửa file, không ký practice. Báo URL PR và các SHA thực.",
+      "checkpoint": "Kiểm đúng repo, origin, branch/HEAD baseline, index sạch, không thay đổi ngoài boomba/, không file lạ/ignored trong phạm vi. Fetch origin, kiểm main và branch đích không phân kỳ hay chứa thay đổi ngoài phạm vi. git add -- boomba/; kiểm staged đúng 147 file với path/mode/byte đã xác minh, không có gì khác. Commit checkpoint, kiểm parent, tree, worktree sạch và diff với origin/main chỉ boomba/. Push không force chỉ HEAD:refs/heads/feat/playable-prototype-foundation tới origin; xác nhận remote head đúng checkpoint.",
+      "pull_request": "Tạo một PR từ branch đã push vào main kèm bằng chứng và giới hạn, tránh trùng; chỉ dùng PR có sẵn nếu khớp hoàn toàn. Kiểm lại repo/base/head, diff, PR mở không draft, mergeable, không conflict hay blocker, review và checks bắt buộc đạt theo policy, không check lỗi/chờ. Merge commit khóa head đúng checkpoint. Không bypass/admin, auto-merge, squash/rebase, push main hoặc xóa branch.",
+      "verification": "Xác nhận PR MERGED, lấy merge SHA từ PR, git fetch origin main, xác minh origin/main đã cập nhật đúng tip remote. Chạy git merge-base --is-ancestor <checkpoint> origin/main và git merge-base --is-ancestor <merge> origin/main, so tree boomba/ trên origin/main bằng checkpoint.",
+      "acceptance": "Chỉ báo MERGED khi cả hai lệnh exit 0, tree khớp và đủ chứng cứ trên. Báo URL PR, SHA checkpoint, merge, tip origin/main, kết quả checks và lệnh xác minh. Thiếu quyền, check chưa đạt hoặc không xác minh được: dừng tại mốc cuối, báo URL và SHA đã có."
+    }
+  ]
+}

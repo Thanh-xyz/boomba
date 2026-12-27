@@ -1,0 +1,69 @@
+{
+  "id": "003-qa-fix-pr",
+  "dispatch": {
+    "operator": "Muse",
+    "workdir": "/home/hatch/workspace/projects/boombaonline",
+    "model": "gpt-6.3-astra",
+    "max_parallel": 1,
+    "retries": 0,
+    "preflight": "G = boomba/gates/003. Ghi và khóa SHA-256 toàn byte của G/qa-fix-pr-plan.json, kiểm baseline, 145 file, 3 PASS và 4 đầu ra BLOCKED cũ. Trước từng task xác nhận ID worker rảnh, phiên trước đã kết thúc và đã ghi bàn giao/lý do dừng. Mỗi task một phiên mới, không chạy lại plan cũ.",
+    "local": "Không dispatch cả hàng đợi: completed không phải PASS. Muse dùng supervisor run-agent từng agent theo thứ tự tasks, đúng workdir, --idle-timeout 600 --hard-timeout 1200, chuyển nguyên prompt kèm SHA plan đã khóa và SHA đầu ra mới của các dependency đã kiểm. Mỗi lần kiểm lại SHA, phạm vi, dòng 1, M2, bằng chứng và bàn giao. Chỉ mở task 2 sau QA-B PASS, task 3 sau recheck PASS. Dừng báo Muse nếu thiếu, lệch, BLOCKED/FINDINGS, 503, timeout, failed/skip hoặc approval card; không retry hay đi đường khác.",
+    "release_gate": "Không có task Git ở đây. Sau task 3 Muse gửi orchestrator cả ba bàn giao và SHA-256 đã đối chiếu byte của G/qa-fix-pr-plan.json, G/manifest.json, G/local.md. Chỉ khi orchestrator kiểm độc lập đủ 4 PASS + recheck PASS cùng M2, manifest.status và dòng 1 local đều READY, missing=[], SHA manifest trong local đúng, không drift mới lập plan Git riêng qua stdin ngoài inventory boomba/. Prompt worker12 phiên mới phải chứa trực tiếp cả ba SHA thật này và SHA G/pr-merge-plan.json để đối chiếu gate gốc; không placeholder, không dùng SHA BLOCKED làm khóa phát hành, không tự băm plan Git vào prompt."
+  },
+  "baseline": {
+    "branch": "feat/playable-prototype-foundation",
+    "head": "acc09ceeb896ff4fd2ebf9b1229ac809bff662a0",
+    "M2": "70bcc7952bf3f3d035b24d7ad407b8f71959ed2e270cc6de0a119ea3a6eb734f",
+    "checkpoint_files": 145,
+    "inventory": "61 sản phẩm + 59 gate cũ theo pr-merge-plan.baseline + 25 trong G (5 plan, 18 biên bản, manifest.json, local.md). Không thêm file.",
+    "immutable_sha256": {
+      "boomba/gates/003/pr-merge-plan.json": "c3ed2689ef5e0168676c34d50cb8ff69ee746ce42e17dc4818455ce8dd2ad57e",
+      "boomba/gates/003/resume-plan.json": "3a08f0128f40aebd37f09ad635f8f31ef00788dc99210bdfac7371111fe0df8c",
+      "boomba/gates/003/r2/b-review.md": "30b71568539bb62133e960ff03c87a607566a4e40b2a75919eac6b2e21aef673"
+    },
+    "blocked_before_sha256": {
+      "boomba/gates/003/r2/b-qa.md": "3f44a5bb17e46ca6a5e0e2449cfa57f27cba8dd73cf0bbffa513e037cca3d728",
+      "boomba/gates/003/r2/recheck.md": "5ef9ce59e1d163ee30170bad02b656cdeb76ee72ba739a8c55910c359194f349",
+      "boomba/gates/003/manifest.json": "51122addd6aed38c4c8ce1b8508c5bea35c1a618b5acb49ff9a2cef6e50debf8",
+      "boomba/gates/003/local.md": "b0e8e081cb36489fd3cd03f3efc0d1276dbbdd4052e496d8f6b9f1b8187dffa3"
+    }
+  },
+  "common": {
+    "inputs": "G = boomba/gates/003. Áp dụng common, snapshot, owners, issues của G/repair-r2-plan.json và 7 immutable_sha256 của G/resume-plan.json; chỉ tasks, writes, ngoại lệ cập nhật và thứ tự tại đây có hiệu lực. Trước/sau kiểm SHA plan Muse cấp, M2/I/H, 6 READY → 3 FIXED, 17 SHA/6 D, gate cũ. Giữ A và review B PASS, không đo lại. Đầu ra đã cập nhật dùng SHA bàn giao mới, chưa cập nhật dùng blocked_before_sha256. Sai đầu vào: dừng, không ghi đè.",
+    "updates": "Chỉ patch trong writes. Task 1 và 2: đổi duy nhất dòng 1 thành verdict hiện hành theo common.handoff và nối phụ lục mới gồm task/worker, dòng 1 và SHA cũ, phép đo và kết luận; giữ nguyên byte dòng 2–210 của b-qa hoặc 2–60 của recheck kể cả LF cuối. Tái lập bản cũ trong RAM bằng BLOCKED + dấu cách + M2 + LF và các dòng đó, kiểm SHA. Không tính lịch sử là gate mới. Task 3 được thay hai bản tổng hợp BLOCKED đã khóa, không sửa báo cáo. Bàn giao SHA mới qua supervisor.",
+    "limits": "Không Git, phát hành, Web Search, mạng ngoài, cài gói, đọc/in env, bí mật, mã phòng, gọi worker, sửa sản phẩm hoặc tự nghiệm thu. Node 24, set -eo pipefail, timeout 60s mỗi phép đo, chỉ loopback 127.0.0.1 port:0, cleanup finally. Không retry browser/AT. Báo đầu phiên, xong mốc, khi chặn; bàn giao kết quả, file, lệnh/exit/số đo, nguồn, rủi ro, bước sau. Lỗi đo là BLOCKED; finding thật ghi ID/owner/file:dòng/tái hiện/kỳ vọng/thực tế rồi dừng báo Muse, không sửa."
+  },
+  "tasks": [
+    {
+      "id": "003-qa-b-fresh",
+      "agent": "worker8",
+      "workdir": "/home/hatch/workspace/projects/boombaonline",
+      "depends_on": [],
+      "idle_timeout": 600,
+      "hard_timeout": 1200,
+      "writes": ["boomba/gates/003/r2/b-qa.md"],
+      "prompt": "Đọc dispatch/baseline/common và task 1 boomba/gates/003/qa-fix-pr-plan.json. Chỉ cập nhật G/r2/b-qa.md. QA độc lập runtime9/HUD10/practice12, review B r2 chỉ kiểm SHA và dòng 1 PASS M2. Đo lại từ đầu suite và P1 nguyên bản theo b-qa.md:9–10 (108/108, mọi số lỗi/bỏ qua 0, done=6, bad=[], CRB-1 đúng 1 leave ACK, 0 state, peer closed/null). Đọc kiểm P2 :85–210, chỉ chỉnh harness stdin theo :35–44. Trong held ngay trước Enter tạo mới :131 chốt calls.length từng tab; mọi đếm, last/ACK và seq input của visibility/stale dùng calls.slice(mốc) lọc /api/input; giữ đối chứng bom ACK cũ. Không reset log, không gán ready.hidden; giữ state đầu khách để tách số ghi occupancy sau đồng bộ. Giữ mọi oracle: Enter 410 ms back/replay, hai phía ghế/ready/hủy 1 ghi, lặp 0, focus; 409/hủy create; ẩn/hiện tick 11 delta 0; stale 49×9, 4999/5000 ms, phím 6000, poll 13 muộn 8000 vẫn khóa, retry chỉ state cùng ghế, seq [1,2]; replay reject và phục hồi. PASS chỉ khi cả ba exit 0, dọn sạch, đủ số mới 01–06 và hai alias, không lỗi mở. Ghi chính xác biến đổi tái hiện và delta, FALLBACK DOM/HTTP thật, không lấy số cũ."
+    },
+    {
+      "id": "003-runtime-recheck-fresh",
+      "agent": "worker12",
+      "workdir": "/home/hatch/workspace/projects/boombaonline",
+      "depends_on": ["003-qa-b-fresh"],
+      "idle_timeout": 600,
+      "hard_timeout": 1200,
+      "writes": ["boomba/gates/003/r2/recheck.md"],
+      "prompt": "Đọc dispatch/baseline/common và task 2 boomba/gates/003/qa-fix-pr-plan.json. Chỉ cập nhật G/r2/recheck.md. Xác minh 4 PASS cùng M2, SHA QA-B mới, lịch sử QA-B và review B (resume-plan.common.integrity, dòng 2–38), B02 ACK 4/5 qua mount có đối chứng, P2 đủ delta theo lượt, 6 ID + 2 alias. Thiếu dừng, không chạy. Chỉ recheck runtime9, không ký practice hay A. Chạy một lần timeout 60s node --test boomba/client/test/client.test.mjs boomba/client/test/runtime003.test.mjs. PASS cần exit 0, 38/38 = 14 client gồm 3 CRB-1 + 8 runtime + 16 regression, 0 fail/skip/todo/cancel, không drift."
+    },
+    {
+      "id": "003-local-manifest-fresh",
+      "agent": "worker11",
+      "workdir": "/home/hatch/workspace/projects/boombaonline",
+      "depends_on": ["003-runtime-recheck-fresh"],
+      "idle_timeout": 600,
+      "hard_timeout": 1200,
+      "writes": ["boomba/gates/003/manifest.json", "boomba/gates/003/local.md"],
+      "prompt": "Đọc dispatch/baseline/common và task 3 boomba/gates/003/qa-fix-pr-plan.json. Chỉ tổng hợp, không ký sync. Kiểm SHA hai đầu ra cũ và hai báo cáo mới. Cập nhật G/manifest.json rồi G/local.md theo schema và tiêu chí local-003-manifest của G/repair-r2-plan.json. Thay task/verdict và bằng chứng cũ bằng số mới, tách lịch sử review B/B02, QA-B/P2 và recheck, kiểm SHA trước/sau. Đủ 5 plan kể cả plan này + 18 biên bản, không tự băm hai đầu ra. READY chỉ nếu 61 SHA, 59 gate cũ, 6 D, 6 READY → 3 FIXED → 4 PASS r2 A10/12 B7/8 → PASS runtime12 cùng M2, từng ID/alias đủ, missing=[], không drift. python3 -B -m json.tool boomba/gates/003/manifest.json >/dev/null rồi kiểm độc lập inventory, path/SHA/verdict. Thiếu ghi BLOCKED kèm ID/owner/lý do. Dòng 1 local đồng bộ status, ghi SHA manifest cuối; bàn giao SHA cả hai cho Muse."
+    }
+  ],
+  "after_ready": "Không dispatch từ file này. Plan riêng sau release_gate giữ điều kiện task 5 G/pr-merge-plan.json, thay 144 bằng 145 và khóa SHA như trên. Worker12 phiên mới kiểm lại trước Git; checkpoint chỉ boomba/, push không force duy nhất origin/feat/playable-prototype-foundation, PR vào main không trùng, kiểm diff, review, checks và mergeability, merge commit khóa head SHA không bypass. Xác minh PR MERGED, fetch origin/main, cả checkpoint và merge SHA là tổ tiên, tree boomba/ khớp; báo URL, SHA, checks, exit. Không push main, không phát hành."
+}
